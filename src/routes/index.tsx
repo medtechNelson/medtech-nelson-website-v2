@@ -1,24 +1,64 @@
 import { createFileRoute } from "@tanstack/react-router";
+import EditorialHero from "@/components/EditorialHero";
+import ImpactFigures from "@/components/ImpactFigures";
+import ExploreGrid from "@/components/ExploreGrid";
+import PressLogos from "@/components/PressLogos";
+import ContactSection from "@/components/ContactSection";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Nelson Igbiriki | Digital Health Lead & Innovator";
+const DESCRIPTION =
+  "Digital Health Lead and innovator at MedTech Africa. Product strategy, AI risk tools and regulated delivery behind Scrinar, Forcardio and Play4Health: 500,000+ screenings, 513 sites, 65 hospitals.";
+const OG_IMAGE =
+  "https://storage.googleapis.com/gpt-engineer-file-uploads/tWII5KHKaRSw9HxNNorA5Eb29su2/social-images/social-1771972037479-20211224_092146.webp";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nelson Igbiriki",
+  jobTitle: "Digital Health Lead",
+  worksFor: { "@type": "Organization", name: "MedTech Africa" },
+  award: ["UK Global Talent Visa, endorsed by Tech Nation"],
+  email: "mailto:nelsonigbiriki@gmail.com",
+  url: "https://nelsonigbiriki.lovable.app",
+  address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+  knowsAbout: [
+    "Digital health products",
+    "Non-communicable disease screening",
+    "Cardiovascular monitoring",
+    "AI risk assessment",
+    "Biomedical engineering",
+    "CT and MRI field service",
+  ],
+  sameAs: ["https://www.linkedin.com/in/medtechnelson"],
+};
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
+    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(personJsonLd) }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <EditorialHero />
+      <ImpactFigures />
+      <PressLogos />
+      <ExploreGrid />
+      <ContactSection />
+    </>
   );
 }
