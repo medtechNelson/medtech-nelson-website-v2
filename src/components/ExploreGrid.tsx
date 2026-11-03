@@ -1,0 +1,73 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "./Reveal";
+import { pages, type PagePath } from "@/lib/pages";
+
+import forcardioPitch from "@/assets/hth-africa-forcardio-pitch.jpg";
+import timbuktoo from "@/assets/timbuktoo-stage-pitch.jpg";
+import ctScanner from "@/assets/nelson-ct-scanner.jpeg";
+import summitPanel from "@/assets/hth-summit-2023-panel.jpg";
+import basel from "@/assets/intelligent-health-basel.jpg";
+
+const covers: Partial<Record<PagePath, { src: string; position?: string }>> = {
+  "/skills": { src: basel, position: "object-[50%_35%]" },
+  "/work": { src: forcardioPitch },
+  "/story": { src: summitPanel },
+  "/gallery": { src: timbuktoo },
+  "/field-years": { src: ctScanner, position: "object-[50%_40%]" },
+};
+
+const layout: Partial<Record<PagePath, string>> = {
+  "/skills": "md:col-span-4",
+  "/work": "md:col-span-8",
+  "/story": "md:col-span-4",
+  "/gallery": "md:col-span-4",
+  "/field-years": "md:col-span-4",
+};
+
+export default function ExploreGrid() {
+  const items = pages.filter((p) => covers[p.to]);
+  return (
+    <section className="py-12 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-14">
+          <div>
+            <p className="kicker mb-3">Explore</p>
+            <h2 className="text-[2.35rem] leading-[1.05] sm:text-5xl md:text-6xl">My portfolio, <em>page by page.</em></h2>
+          </div>
+        </Reveal>
+        <div className="grid gap-5 md:grid-cols-12 md:gap-6">
+          {items.map((p, i) => {
+            const c = covers[p.to]!;
+            return (
+              <Reveal key={p.to} delay={0.05 * i} className={layout[p.to] ?? ""}>
+                <Link
+                  to={p.to}
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink md:aspect-auto md:h-80"
+                >
+                  <img
+                    src={c.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className={`absolute inset-0 h-full w-full object-cover ${c.position ?? "object-center"} transition-transform duration-700 group-hover:scale-105`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
+                    <div>
+                      <p className="font-display text-3xl text-ink-foreground md:text-4xl">{p.label}</p>
+                      <p className="mt-1 text-sm text-ink-foreground/80">{p.blurb}</p>
+                    </div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background/90 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
