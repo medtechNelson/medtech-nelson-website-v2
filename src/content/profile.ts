@@ -57,6 +57,14 @@ export const flagships = [
     focus: "Programme strategy, partnerships and operational scale",
     stat: { value: "52,581", label: "children screened" },
   },
+  {
+    name: "DCE Onboard",
+    kind: "AI regulatory compliance",
+    summary:
+      "World Bank-funded AI compliance tool for pharmaceutical regulatory submissions to NAFDAC, the Nigerian medicines regulator.",
+    focus: "Product leadership, AI compliance and market adoption",
+    stat: { value: "17", label: "pharma companies" },
+  },
 ];
 
 export type Product = {

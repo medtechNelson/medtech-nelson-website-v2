@@ -3,7 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { flagships } from "@/content/profile";
 import { Reveal } from "./Reveal";
 
-import scrinarImg from "@/assets/hth-summit-2023-speaking.jpg";
+import scrinarImg from "@/assets/japan-ai-validation-talk.jpg";
+import dceImg from "@/assets/product-team-review.jpg";
 import forcardioImg from "@/assets/hth-africa-forcardio-pitch.jpg";
 import play4healthImg from "@/assets/intelligent-health-basel.jpg";
 
@@ -11,6 +12,7 @@ const images: Record<string, { src: string; position?: string }> = {
   Scrinar: { src: scrinarImg },
   Forcardio: { src: forcardioImg },
   Play4Health: { src: play4healthImg, position: "object-[50%_35%]" },
+  "DCE Onboard": { src: dceImg },
 };
 
 export default function FlagshipProducts() {
@@ -21,7 +23,7 @@ export default function FlagshipProducts() {
           <div>
             <p className="kicker mb-3 text-primary">Selected products</p>
             <h2 className="text-[2.35rem] leading-[1.05] sm:text-5xl md:text-6xl">
-              Three products, <em className="text-primary">built and scaled.</em>
+              Four products, <em className="text-primary">built and scaled.</em>
             </h2>
           </div>
           <Link
@@ -32,7 +34,7 @@ export default function FlagshipProducts() {
           </Link>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           {flagships.map((f, i) => {
             const img = images[f.name];
             return (
