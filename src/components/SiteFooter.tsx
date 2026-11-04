@@ -17,7 +17,7 @@ export default function SiteFooter() {
           <div>
             <p className="font-display text-3xl">{profile.name}</p>
             <p className="mt-2 text-sm text-ink-foreground/70">
-              {profile.role} · Biomedical Engineer
+              {profile.role}
             </p>
             <p className="mt-1 text-sm text-ink-foreground/70">Based in {profile.location}</p>
           </div>

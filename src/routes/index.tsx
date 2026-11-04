@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import EditorialHero from "@/components/EditorialHero";
 import ImpactFigures from "@/components/ImpactFigures";
+import FlagshipProducts from "@/components/FlagshipProducts";
 import ExploreGrid from "@/components/ExploreGrid";
 import PressLogos from "@/components/PressLogos";
 import ContactSection from "@/components/ContactSection";
 
-const TITLE = "Nelson Igbiriki | Digital Health Lead & Innovator";
+const TITLE = "Nelson Igbiriki | Healthcare Technology & AI Product Leadership";
 const DESCRIPTION =
-  "Digital Health Lead and innovator at MedTech Africa. Product strategy, AI risk tools and regulated delivery behind Scrinar, Forcardio and Play4Health: 500,000+ screenings, 513 sites, 65 hospitals.";
+  "Biomedical engineer and healthcare AI product leader behind Scrinar, Forcardio and Play4Health: 513 screening sites, 65 hospitals and 52,581 children screened.";
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/tWII5KHKaRSw9HxNNorA5Eb29su2/social-images/social-1771972037479-20211224_092146.webp";
 
@@ -15,7 +16,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Nelson Igbiriki",
-  jobTitle: "Digital Health Lead",
+  jobTitle: "Healthcare Technology and AI Product Leader",
   worksFor: { "@type": "Organization", name: "MedTech Africa" },
   award: ["UK Global Talent Visa, endorsed by Tech Nation"],
   email: "mailto:nelsonigbiriki@gmail.com",
@@ -56,6 +57,7 @@ function Index() {
     <>
       <EditorialHero />
       <ImpactFigures />
+      <FlagshipProducts />
       <PressLogos />
       <ExploreGrid />
       <ContactSection />
