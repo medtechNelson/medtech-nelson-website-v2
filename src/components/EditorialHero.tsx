@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Award } from "lucide-react";
 import headshot from "@/assets/nelson-headshot.jpg";
-import { heroSkills, profile } from "@/content/profile";
+import { focusAreas, profile } from "@/content/profile";
 
 export default function EditorialHero() {
   return (
@@ -30,18 +30,17 @@ export default function EditorialHero() {
               className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-sm font-medium text-primary"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Digital health lead and innovator
+              {profile.name}
             </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 text-[2.75rem] leading-[1.02] sm:text-7xl lg:text-[5.3rem]"
+              className="mt-5 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]"
             >
-              Building health tech
-              <br />
-              for <em className="text-accent">who gets missed.</em>
+              I build healthcare products where{" "}
+              <em className="text-primary">clinical science, engineering and AI</em> meet.
             </motion.h1>
 
             <motion.div
@@ -51,13 +50,9 @@ export default function EditorialHero() {
               className="mt-8 max-w-2xl space-y-4 text-[1.05rem] leading-relaxed text-foreground/85"
             >
               <p>
-                I lead digital health products at {profile.org}: AI-enabled risk assessment and clinical
-                decision support for non-communicable diseases, built with clinicians, researchers,
-                regulators, Ministries of Health and funders.
-              </p>
-              <p>
-                A biomedical engineer by training, with a decade in medical technology spent closing the
-                gap in who gets screened, diagnosed and supported early.
+                Biomedical engineer and product leader with experience taking healthcare technologies from
+                concept to deployment, translating complex clinical needs into scalable products, and working
+                across engineering, clinical and commercial teams.
               </p>
             </motion.div>
 
@@ -66,9 +61,9 @@ export default function EditorialHero() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               className="mt-8 flex flex-wrap gap-2"
-              aria-label="Core skills"
+              aria-label="Focus areas"
             >
-              {heroSkills.map((s) => (
+              {focusAreas.map((s) => (
                 <li
                   key={s}
                   className="rounded-full border border-rule bg-card/70 px-3.5 py-1.5 text-sm text-foreground/85"

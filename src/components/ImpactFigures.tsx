@@ -5,8 +5,8 @@ export default function ImpactFigures() {
   return (
     <section id="impact" className="bg-gradient-ink text-ink-foreground py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <p className="kicker mb-8 md:mb-10 text-highlight">Impact so far</p>
-        <dl className="grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-6 md:gap-y-10 md:grid-cols-3 lg:grid-cols-5">
+        <p className="kicker mb-8 md:mb-10 text-highlight">Impact at a glance</p>
+        <dl className="grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
           {impact.map((item, i) => (
             <Reveal key={item.label} delay={i * 0.06}>
               <dt className="sr-only">{item.label}</dt>

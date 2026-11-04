@@ -3,7 +3,7 @@
 
 export const profile = {
   name: "Nelson Igbiriki",
-  role: "Digital Health Lead & Innovator",
+  role: "Healthcare Technology · AI Product Leadership · Biomedical Engineering",
   org: "MedTech Africa",
   location: "London",
   email: "nelsonigbiriki@gmail.com",
@@ -11,12 +11,52 @@ export const profile = {
   orgUrl: "https://medtechlab.africa/",
 };
 
+/** Focus areas shown under the home page headline */
+export const focusAreas = [
+  "AI Product Strategy",
+  "Digital Health",
+  "Medical Technology",
+  "Product Development",
+  "Clinical Innovation",
+];
+
 export const impact = [
-  { value: "500,000+", label: "Screenings and assessments on Scrinar, in two years" },
-  { value: "513", label: "Sites running Scrinar" },
+  { value: "513", label: "Screening sites running Scrinar" },
   { value: "65", label: "Hospitals using Forcardio" },
-  { value: "52,581", label: "Students screened across 323 schools" },
+  { value: "52,581", label: "Children screened through Play4Health" },
+  { value: "500,000+", label: "Screenings and assessments on Scrinar, in two years" },
+  { value: "98%+", label: "CT uptime across my technical service portfolio" },
+  { value: "£350k", label: "Pre-seed funding and grants raised" },
+  { value: "16", label: "Person product, engineering and clinical team hired and led" },
   { value: "4", label: "Countries with live products" },
+];
+
+/** The three flagship case studies featured on the home page */
+export const flagships = [
+  {
+    name: "Scrinar",
+    kind: "AI-enabled clinical decision support",
+    summary:
+      "Product vision, AI strategy, risk assessment workflows, offline-first clinical decision support and the deployment strategy behind 513 screening sites.",
+    focus: "Product vision, architecture, clinical workflows and scale",
+    stat: { value: "513", label: "screening sites" },
+  },
+  {
+    name: "Forcardio",
+    kind: "Cardiovascular digital health",
+    summary:
+      "Product development from concept, cardiovascular monitoring workflows, wearable device integration and clinical adoption across 65 hospitals.",
+    focus: "Product development, clinical adoption and implementation",
+    stat: { value: "65", label: "hospitals" },
+  },
+  {
+    name: "Play4Health",
+    kind: "Population health innovation",
+    summary:
+      "Large-scale school cardiovascular screening with the University of Basel's UNESCO Chair, funded by the Novartis Foundation and adopted by Ministries of Health.",
+    focus: "Programme strategy, partnerships and operational scale",
+    stat: { value: "52,581", label: "children screened" },
+  },
 ];
 
 export type Product = {
