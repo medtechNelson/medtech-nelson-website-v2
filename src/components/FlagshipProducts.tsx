@@ -17,7 +17,7 @@ const images: Record<string, { src: string; position?: string }> = {
 
 export default function FlagshipProducts() {
   return (
-    <section id="case-studies" className="py-14 md:py-28">
+    <section id="case-studies" className="py-16 md:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
           <div>
@@ -34,7 +34,7 @@ export default function FlagshipProducts() {
           </Link>
         </Reveal>
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
           {flagships.map((f, i) => {
             const img = images[f.name];
             return (
@@ -56,7 +56,7 @@ export default function FlagshipProducts() {
                       <span className="ml-2 font-sans text-sm text-ink-foreground/80">{f.stat.label}</span>
                     </p>
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-1 flex-col p-6 md:p-8">
                     <p className="kicker text-primary">{f.kind}</p>
                     <h3 className="mt-3 text-4xl">{f.name}</h3>
                     <p className="mt-4 leading-relaxed text-foreground/85">{f.summary}</p>
