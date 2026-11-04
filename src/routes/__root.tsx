@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nelson Igbiriki | Digital Health Lead & Innovator" },
+      { title: "Nelson Igbiriki | Healthcare Technology & AI Product Leadership" },
       {
         name: "description",
         content:
-          "Nelson Igbiriki, Digital Health Lead and innovator at MedTech Africa: product strategy, AI risk tools and fairer access to screening.",
+          "Nelson Igbiriki: healthcare technology, AI product leadership and biomedical engineering. Builder of Scrinar, Forcardio and Play4Health.",
       },
       { name: "author", content: "Nelson Igbiriki" },
     ],
@@ -100,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap",
       },
       { rel: "canonical", href: "https://nelsonigbiriki.lovable.app" },
     ],
