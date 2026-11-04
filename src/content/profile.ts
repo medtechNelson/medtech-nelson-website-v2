@@ -26,7 +26,6 @@ export const impact = [
   { value: "52,581", label: "Children screened through Play4Health" },
   { value: "500,000+", label: "Screenings and assessments on Scrinar, in two years" },
   { value: "98%+", label: "CT uptime across my technical service portfolio" },
-  { value: "£350k", label: "Pre-seed funding and grants raised" },
   { value: "16", label: "Person product, engineering and clinical team hired and led" },
   { value: "4", label: "Countries with live products" },
 ];

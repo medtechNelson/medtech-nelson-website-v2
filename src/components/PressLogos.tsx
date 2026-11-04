@@ -48,7 +48,7 @@ const STRIP: LogoKey[] = ["devex", "undp", "ih", "unibas", "thisday", "tvc"];
 export default function PressLogos() {
   const items = STRIP.map((k) => press.find((p) => p.logo === k)).filter((p): p is PressItem => !!p);
   return (
-    <section aria-labelledby="in-the-news" className="py-12 md:py-20">
+    <section aria-labelledby="in-the-news" className="border-t border-border py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
           <div>
@@ -66,7 +66,7 @@ export default function PressLogos() {
           </Link>
         </Reveal>
         <Reveal>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 md:gap-4">
             {items.map((item) => (
               <li key={item.url}>
                 <a

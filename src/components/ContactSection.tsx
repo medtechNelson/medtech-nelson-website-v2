@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-gradient-ink text-ink-foreground py-12 md:py-28">
+    <section id="contact" className="relative overflow-hidden bg-gradient-ink text-ink-foreground py-16 md:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
           <p className="kicker mb-6 text-highlight">Contact</p>

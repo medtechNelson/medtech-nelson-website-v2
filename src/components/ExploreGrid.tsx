@@ -28,7 +28,7 @@ const layout: Partial<Record<PagePath, string>> = {
 export default function ExploreGrid() {
   const items = pages.filter((p) => covers[p.to]);
   return (
-    <section className="py-12 md:py-28">
+    <section className="border-t border-border py-16 md:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-14">
           <div>
