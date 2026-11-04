@@ -145,7 +145,7 @@ export const timeline: TimelineEntry[] = [
   {
     when: "2022",
     title: "HealthTech Hub Africa and Novartis Foundation Accelerator",
-    body: "Placed second, pitching the company myself.",
+    body: "Placed second with Forcardio.",
   },
   {
     when: "2024",
@@ -293,27 +293,6 @@ export const press: PressItem[] = [
     url: "https://www.youtube.com/watch?v=RbjTUF9tlMI",
   },
   {
-    outlet: "The Guardian Nigeria",
-    date: "21 Mar 2024",
-    kind: "Article",
-    title: "Firm to tackle cardiovascular diseases in states, FCT",
-    url: "https://guardian.ng/features/health/firm-to-tackle-cardiovascular-diseases-in-states-fct/",
-  },
-  {
-    outlet: "Vanguard",
-    date: "14 Mar 2024",
-    kind: "Article",
-    title: "FCT, firm partner to start wellness curriculum programme in primary and secondary schools",
-    url: "https://www.vanguardngr.com/2024/03/fct-firm-partner-to-start-wellness-curriculum-devt-programme-in-primary-secondary-schools/",
-  },
-  {
-    outlet: "The Sun",
-    date: "12 Mar 2024",
-    kind: "Article",
-    title: "Healthtech company takes cardiovascular wellness campaign to schools",
-    url: "https://thesun.ng/healthtech-company-takes-cardiovascular-wellness-campaign-to-schools/",
-  },
-  {
     outlet: "University of Basel, UNESCO Chair",
     logo: "unibas",
     date: "2023",
@@ -328,22 +307,6 @@ export const press: PressItem[] = [
     kind: "Speaker",
     title: "Intelligent Health Summit, Basel, Switzerland",
     url: "https://intelligenthealth.ai/",
-  },
-  {
-    outlet: "HealthTech Hub Africa",
-    logo: "hth",
-    date: "16 Apr 2023",
-    kind: "Interview",
-    title: "MedTech Africa: interview with Nelson Igbiriki",
-    url: "https://thehealthtech.org/interview-with-nelson-igbiriki-founder-and-ceo-medtech-africa/",
-  },
-  {
-    outlet: "TechCabal",
-    logo: "techcabal",
-    date: "9 Dec 2022",
-    kind: "Interview",
-    title: "Quick Fire with Nelson Igbiriki",
-    url: "https://techcabal.com/2022/12/09/quick-fire-%F0%9F%94%A5-with-nelson-igbiriki/",
   },
   {
     outlet: "Devex",

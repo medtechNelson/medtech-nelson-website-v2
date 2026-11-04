@@ -42,7 +42,7 @@ export function PressLogo({ item, className = "" }: { item: PressItem; className
   );
 }
 
-const STRIP: LogoKey[] = ["devex", "techcabal", "undp", "ih", "unibas", "thisday", "tvc", "hth"];
+const STRIP: LogoKey[] = ["devex", "undp", "ih", "unibas", "thisday", "tvc"];
 
 /** Home-page "In the news" strip: one clickable logo per outlet, plus a link to all coverage. */
 export default function PressLogos() {
