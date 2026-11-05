@@ -152,7 +152,7 @@ export const timeline: TimelineEntry[] = [
     body: "Placed second with Forcardio.",
   },
   {
-    when: "Nov 2021",
+    when: "Nov 2021 – present",
     title: "Digital Health Lead, MedTech Africa",
     body: "Took on product leadership and hired the 16-person team across product, engineering and clinical science. Forcardio started the same year.",
   },
