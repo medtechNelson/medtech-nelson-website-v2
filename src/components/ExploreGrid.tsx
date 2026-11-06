@@ -6,14 +6,16 @@ import { pages, type PagePath } from "@/lib/pages";
 import certificate from "@/assets/certificate-award.jpg";
 import office from "@/assets/nelson-office.jpg";
 import jicaOffice from "@/assets/jica-office-visit.jpg";
+import summitPanel from "@/assets/hth-summit-2023-panel.jpg";
+import ctScanner from "@/assets/nelson-ct-scanner.jpeg";
 
 // Each photo appears only once across the site; cards without a photo render as solid panels.
 const covers: Partial<Record<PagePath, { src?: string; position?: string }>> = {
   "/skills": { src: certificate, position: "object-[50%_25%]" },
   "/work": { src: jicaOffice, position: "object-[50%_45%]" },
   "/story": { src: office, position: "object-[30%_40%]" },
-  "/gallery": {},
-  "/field-years": {},
+  "/gallery": { src: summitPanel },
+  "/field-years": { src: ctScanner, position: "object-[50%_40%]" },
 };
 
 const layout: Partial<Record<PagePath, string>> = {
