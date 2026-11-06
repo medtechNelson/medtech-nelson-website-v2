@@ -6,7 +6,7 @@ import { focusAreas, profile } from "@/content/profile";
 
 export default function EditorialHero() {
   return (
-    <section id="top" className="relative overflow-hidden paper-grain pt-24 md:pt-36 pb-14 md:pb-24">
+    <section id="top" className="relative overflow-hidden paper-grain pt-24 md:pt-32 pb-16 md:pb-24">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-glow" />
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <motion.div
@@ -21,7 +21,7 @@ export default function EditorialHero() {
           <p className="kicker">{profile.location}</p>
         </motion.div>
 
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16 items-end">
+        <div className="grid gap-10 md:gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16 items-center">
           <div className="order-2 lg:order-1">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
@@ -37,7 +37,7 @@ export default function EditorialHero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]"
+              className="mt-5 max-w-3xl text-[1.7rem] leading-[1.12] tracking-[-0.01em] sm:text-[2.5rem] md:text-[2.9rem] lg:text-[2.6rem] xl:text-[3rem]"
             >
               I build healthcare products where{" "}
               <em className="text-primary">clinical science, engineering and AI</em> meet.
@@ -95,7 +95,7 @@ export default function EditorialHero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 lg:order-2 relative w-full max-w-sm mx-auto lg:max-w-none"
+            className="order-1 lg:order-2 relative w-full max-w-[18rem] sm:max-w-sm mx-auto lg:max-w-none"
           >
             <div className="relative">
             <div aria-hidden className="absolute inset-0 translate-x-2.5 translate-y-2.5 sm:translate-x-4 sm:translate-y-4 rounded-2xl bg-primary/20" />
