@@ -10,8 +10,8 @@ import jicaOffice from "@/assets/jica-office-visit.jpg";
 // Each photo appears only once across the site; cards without a photo render as solid panels.
 const covers: Partial<Record<PagePath, { src?: string; position?: string }>> = {
   "/skills": { src: certificate, position: "object-[50%_25%]" },
-  "/work": { src: office, position: "object-[50%_30%]" },
-  "/story": { src: jicaOffice, position: "object-[50%_40%]" },
+  "/work": { src: jicaOffice, position: "object-[50%_45%]" },
+  "/story": { src: office, position: "object-[30%_40%]" },
   "/gallery": {},
   "/field-years": {},
 };
