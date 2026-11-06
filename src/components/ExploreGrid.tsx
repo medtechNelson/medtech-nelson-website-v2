@@ -3,18 +3,17 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { pages, type PagePath } from "@/lib/pages";
 
-import forcardioPitch from "@/assets/hth-africa-forcardio-pitch.jpg";
-import timbuktoo from "@/assets/timbuktoo-stage-pitch.jpg";
-import ctScanner from "@/assets/nelson-ct-scanner.jpeg";
-import summitPanel from "@/assets/hth-summit-2023-panel.jpg";
-import basel from "@/assets/intelligent-health-basel.jpg";
+import certificate from "@/assets/certificate-award.jpg";
+import office from "@/assets/nelson-office.jpg";
+import jicaOffice from "@/assets/jica-office-visit.jpg";
 
-const covers: Partial<Record<PagePath, { src: string; position?: string }>> = {
-  "/skills": { src: basel, position: "object-[50%_35%]" },
-  "/work": { src: forcardioPitch },
-  "/story": { src: summitPanel },
-  "/gallery": { src: timbuktoo },
-  "/field-years": { src: ctScanner, position: "object-[50%_40%]" },
+// Each photo appears only once across the site; cards without a photo render as solid panels.
+const covers: Partial<Record<PagePath, { src?: string; position?: string }>> = {
+  "/skills": { src: certificate, position: "object-[50%_25%]" },
+  "/work": { src: office, position: "object-[50%_30%]" },
+  "/story": { src: jicaOffice, position: "object-[50%_40%]" },
+  "/gallery": {},
+  "/field-years": {},
 };
 
 const layout: Partial<Record<PagePath, string>> = {
@@ -43,8 +42,9 @@ export default function ExploreGrid() {
               <Reveal key={p.to} delay={0.05 * i} className={layout[p.to] ?? ""}>
                 <Link
                   to={p.to}
-                  className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink md:aspect-auto md:h-80"
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink sm:aspect-[16/10] md:aspect-auto md:h-80"
                 >
+                  {c.src ? (
                   <img
                     src={c.src}
                     alt=""
@@ -52,6 +52,9 @@ export default function ExploreGrid() {
                     decoding="async"
                     className={`absolute inset-0 h-full w-full object-cover ${c.position ?? "object-center"} transition-transform duration-700 group-hover:scale-105`}
                   />
+                  ) : (
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-ink via-ink to-primary/60" />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
                     <div>
