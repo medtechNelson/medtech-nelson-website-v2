@@ -37,7 +37,7 @@ export default function EditorialHero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-3xl text-balance text-[1.75rem] leading-[1.12] tracking-[-0.01em] sm:text-[2.6rem] md:text-[3rem] lg:text-[2.9rem] xl:text-[3.4rem]"
+              className="mt-5 max-w-3xl text-[1.7rem] leading-[1.12] tracking-[-0.01em] sm:text-[2.5rem] md:text-[2.9rem] lg:text-[2.6rem] xl:text-[3rem]"
             >
               I build healthcare products where{" "}
               <em className="text-primary">clinical science, engineering and AI</em> meet.
