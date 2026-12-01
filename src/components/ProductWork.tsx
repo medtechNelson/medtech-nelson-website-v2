@@ -11,8 +11,8 @@ export default function ProductWork() {
         <div className="space-y-5 md:space-y-0 md:rule-top">
           {products.map((p, i) => (
             <Reveal key={p.name} delay={0.04 * i}>
-              <article className="group grid gap-5 rounded-2xl border border-border bg-card p-6 shadow-paper md:grid-cols-[8rem_1fr_1.1fr] md:gap-10 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-12 md:shadow-none md:rule-bottom">
-                <p className="md:pt-2"><span className="inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">{p.years}</span></p>
+              <article id={p.name.toLowerCase().replaceAll(" ", "-")} className="group grid scroll-mt-24 gap-5 rounded-2xl border border-border bg-card p-6 shadow-paper md:grid-cols-[1fr_1.2fr] lg:grid-cols-[8rem_1fr_1.1fr] md:gap-10 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-12 md:shadow-none md:rule-bottom">
+                <p className="md:col-span-2 lg:col-span-1 md:pt-2"><span className="inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">{p.years}</span></p>
                 <div>
                   <h3 className="text-[2.6rem] leading-none sm:text-5xl md:text-6xl transition-colors group-hover:text-primary">
                     {p.url ? (

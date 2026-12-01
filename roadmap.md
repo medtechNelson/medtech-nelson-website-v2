@@ -1,0 +1,3 @@
+- [x] Shorten the homepage and keep all existing header links.
+- [x] Move detailed content to the relevant existing pages.
+- [x] Verify product links and desktop, tablet and mobile layouts.

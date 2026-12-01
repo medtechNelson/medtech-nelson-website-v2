@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import FieldYears from "@/components/FieldYears";
+import { BiomedicalEngineering } from "@/components/PortfolioSections";
 import PageShell from "@/components/PageShell";
 import { pageHead } from "@/lib/pages";
 
@@ -12,6 +13,7 @@ function FieldYearsPage() {
   return (
     <PageShell current="/field-years">
       <FieldYears />
+      <BiomedicalEngineering />
     </PageShell>
   );
 }
