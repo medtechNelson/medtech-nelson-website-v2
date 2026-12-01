@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SkillsSection from "@/components/SkillsSection";
-import { ProductLeadership, ResearchInnovation } from "@/components/PortfolioSections";
 import PageShell from "@/components/PageShell";
 import { pageHead } from "@/lib/pages";
 
@@ -13,8 +12,6 @@ function SkillsSectionPage() {
   return (
     <PageShell current="/skills">
       <SkillsSection />
-      <ProductLeadership />
-      <ResearchInnovation />
     </PageShell>
   );
 }

@@ -17,12 +17,12 @@ const images: Record<string, { src: string; position?: string }> = {
 
 export default function FlagshipProducts() {
   return (
-    <section id="case-studies" className="py-10 md:py-14">
+    <section id="case-studies" className="py-16 md:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-9">
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
           <div>
             <p className="kicker mb-3 text-primary">Selected products</p>
-            <h2 className="text-3xl leading-tight md:text-4xl">
+            <h2 className="text-[2.35rem] leading-[1.05] sm:text-5xl md:text-6xl">
               Four products, <em className="text-primary">built and scaled.</em>
             </h2>
           </div>
@@ -34,30 +34,36 @@ export default function FlagshipProducts() {
           </Link>
         </Reveal>
 
-        <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
           {flagships.map((f, i) => {
             const img = images[f.name];
             return (
               <Reveal key={f.name} delay={0.06 * i}>
-                <article className="group flex h-full flex-col">
-                  <Link to="/work" hash={f.name.toLowerCase().replaceAll(" ", "-")} aria-label={`View ${f.name} product work`} className="relative block aspect-[16/9] overflow-hidden rounded-md bg-secondary">
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-paper">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-ink">
                     {img && (
                       <img
                         src={img.src}
-                        alt={`${f.name} — healthcare product work`}
+                        alt=""
                         loading="lazy"
                         decoding="async"
                         className={`h-full w-full object-cover ${img.position ?? "object-center"} transition-transform duration-700 group-hover:scale-105`}
                       />
                     )}
-                  </Link>
-                  <div className="flex flex-1 flex-col pt-4">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-3xl"><Link to="/work" hash={f.name.toLowerCase().replaceAll(" ", "-")} className="hover:text-primary">{f.name}</Link></h3>
-                      <span className="text-right text-sm font-medium text-primary">{f.stat.value} {f.stat.label}</span>
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{f.kind}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-foreground/85">{f.summary}</p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+                    <p className="absolute bottom-4 left-5 font-display text-4xl leading-none text-ink-foreground">
+                      {f.stat.value}
+                      <span className="ml-2 font-sans text-sm text-ink-foreground/80">{f.stat.label}</span>
+                    </p>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 md:p-8">
+                    <p className="kicker text-primary">{f.kind}</p>
+                    <h3 className="mt-3 text-4xl">{f.name}</h3>
+                    <p className="mt-4 leading-relaxed text-foreground/85">{f.summary}</p>
+                    <p className="mt-auto pt-6 text-sm">
+                      <span className="font-semibold text-foreground">Focus: </span>
+                      <span className="text-muted-foreground">{f.focus}</span>
+                    </p>
                   </div>
                 </article>
               </Reveal>

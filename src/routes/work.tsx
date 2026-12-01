@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import ProductWork from "@/components/ProductWork";
-import ImpactFigures from "@/components/ImpactFigures";
 import PageShell from "@/components/PageShell";
 import { pageHead } from "@/lib/pages";
 
@@ -13,7 +12,6 @@ function ProductWorkPage() {
   return (
     <PageShell current="/work">
       <ProductWork />
-      <ImpactFigures />
     </PageShell>
   );
 }
