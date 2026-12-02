@@ -46,19 +46,57 @@ const photos = [
 ];
 
 const videos: FieldVideo[] = [
-  { src: videoGeTank, poster: coverGeTank, duration: 107, title: "GE BrightSpeed: tank replacement" },
-  { src: videoAnke64, poster: coverAnke64, duration: 60, title: "Anke Anatom 64: full installation" },
-  { src: videoSiemensFoc, poster: coverSiemensFoc, duration: 69, title: "Siemens: gantry standby fault, FOC and DPU" },
-  { src: videoSiemensLust, poster: coverSiemensLust, duration: 201, title: "Siemens: LUST and DPU replacement" },
-  { src: videoGeMotor, poster: coverGeMotor, duration: 57, title: "GE LightSpeed: axial motor fault" },
-  { src: videoGeneral, poster: coverGeneral, duration: 155, title: "Early years: general medical equipment" },
+  {
+    src: videoGeTank,
+    poster: coverGeTank,
+    duration: 107,
+    title: "GE BrightSpeed: tank replacement",
+  },
+  {
+    src: videoAnke64,
+    poster: coverAnke64,
+    duration: 60,
+    title: "Anke Anatom 64: full installation",
+  },
+  {
+    src: videoSiemensFoc,
+    poster: coverSiemensFoc,
+    duration: 69,
+    title: "Siemens: gantry standby fault, FOC and DPU",
+  },
+  {
+    src: videoSiemensLust,
+    poster: coverSiemensLust,
+    duration: 201,
+    title: "Siemens: LUST and DPU replacement",
+  },
+  {
+    src: videoGeMotor,
+    poster: coverGeMotor,
+    duration: 57,
+    title: "GE LightSpeed: axial motor fault",
+  },
+  {
+    src: videoGeneral,
+    poster: coverGeneral,
+    duration: 155,
+    title: "Early years: general medical equipment",
+  },
 ];
 
 export default function FieldYears() {
   return (
-    <section id="field-years" className="py-12 md:py-28">
+    <section id="field-years" className="py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading number="05" kicker="Field years" title={<>Five years <em>on the hospital floor.</em></>} />
+        <SectionHeading
+          number="05"
+          kicker="Field years"
+          title={
+            <>
+              Five years <em>on the hospital floor.</em>
+            </>
+          }
+        />
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
           <Reveal className="min-w-0">

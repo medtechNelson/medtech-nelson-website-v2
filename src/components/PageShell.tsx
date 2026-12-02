@@ -4,17 +4,23 @@ import { ArrowRight } from "lucide-react";
 import { pages, type PagePath } from "@/lib/pages";
 
 /** Wraps an inner page: clears the fixed header and links on to the next page. */
-export default function PageShell({ current, children }: { current: PagePath; children: ReactNode }) {
+export default function PageShell({
+  current,
+  children,
+}: {
+  current: PagePath;
+  children: ReactNode;
+}) {
   const i = pages.findIndex((p) => p.to === current);
   const next = pages[i + 1];
   return (
-    <div className="pt-16 md:pt-20">
+    <div className="pt-[4.5rem]">
       {children}
       {next && (
-        <div className="mx-auto max-w-6xl px-5 pb-14 md:px-8 md:pb-28">
+        <div className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
           <Link
             to={next.to}
-            className="group flex items-center justify-between gap-6 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary md:p-8"
+            className="group flex items-center justify-between gap-6 rounded-[1.5rem] border border-border bg-card p-6 transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-paper md:p-8"
           >
             <span>
               <span className="kicker block">Next</span>

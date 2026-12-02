@@ -6,69 +6,74 @@ import { focusAreas, profile } from "@/content/profile";
 
 export default function EditorialHero() {
   return (
-    <section id="top" className="relative overflow-hidden paper-grain pt-24 md:pt-32 pb-16 md:pb-24">
+    <section
+      id="top"
+      className="relative overflow-hidden paper-grain pb-16 pt-28 md:pb-24 md:pt-36"
+    >
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-glow" />
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rule-bottom pb-4 mb-8 md:mb-14"
+          className="mb-10 flex flex-col gap-2 border-b border-rule pb-5 sm:flex-row sm:items-center sm:justify-between md:mb-14"
         >
-          <p className="kicker">
-            {profile.role}
-          </p>
-          <p className="kicker">{profile.location}</p>
+          <p className="kicker max-w-3xl text-foreground/70">{profile.role}</p>
+          <p className="kicker shrink-0 text-foreground/70">{profile.location}</p>
         </motion.div>
 
-        <div className="grid gap-10 md:gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16 items-center">
-          <div className="order-2 lg:order-1">
+        <div className="grid items-center gap-12 md:gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)] lg:gap-16">
+          <div className="order-1">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-sm font-medium text-primary"
+              className="kicker text-primary"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              {profile.name}
+              Product leadership, grounded in engineering
             </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-3xl text-[1.7rem] leading-[1.12] tracking-[-0.01em] sm:text-[2.5rem] md:text-[2.9rem] lg:text-[2.6rem] xl:text-[3rem]"
+              className="mt-5 max-w-3xl text-[1.65rem] leading-[1.08] tracking-[-0.025em] sm:text-[2.5rem] md:text-[3.1rem] lg:text-[3.35rem] xl:text-[3.75rem]"
             >
-              I build healthcare products where{" "}
-              <em className="text-primary">clinical science, engineering and AI</em> meet.
+              <span className="block">I build healthcare products</span>
+              <span className="block">
+                where <em className="text-primary">clinical science,</em>
+              </span>
+              <span className="block">
+                <em className="text-primary">engineering and AI</em> meet.
+              </span>
             </motion.h1>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="mt-8 max-w-2xl space-y-4 text-[1.05rem] leading-relaxed text-foreground/85"
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
             >
               <p>
-                Biomedical engineer and product leader with experience taking healthcare technologies from
-                concept to deployment, translating complex clinical needs into scalable products, and working
-                across engineering, clinical and commercial teams.
+                Biomedical engineer and product leader taking healthcare technologies from concept
+                to deployment, translating complex clinical needs into scalable products across
+                engineering, clinical and commercial teams.
               </p>
             </motion.div>
 
             <motion.ul
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-8 flex flex-wrap gap-2"
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="mt-7 flex flex-wrap gap-2"
               aria-label="Focus areas"
             >
-              {focusAreas.map((s) => (
+              {focusAreas.map((area) => (
                 <li
-                  key={s}
-                  className="rounded-full border border-rule bg-card/70 px-3.5 py-1.5 text-sm text-foreground/85"
+                  key={area}
+                  className="rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground/75 sm:text-sm"
                 >
-                  {s}
+                  {area}
                 </li>
               ))}
             </motion.ul>
@@ -76,16 +81,23 @@ export default function EditorialHero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-6"
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
             >
               <Link
                 to="/work"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-ink-foreground px-6 py-3 text-sm font-medium hover:bg-primary transition-colors"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-ink-foreground transition-colors hover:bg-primary"
               >
-                See my work <ArrowRight size={16} />
+                See my work{" "}
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
               </Link>
-              <Link to="/contact" className="inline-flex items-center justify-center rounded-full border border-rule px-6 py-3 text-sm font-medium sm:border-0 sm:px-0 sm:py-0 sm:link-underline">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center rounded-full border border-border bg-card/70 px-6 py-3.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+              >
                 Get in touch
               </Link>
             </motion.div>
@@ -94,12 +106,14 @@ export default function EditorialHero() {
           <motion.figure
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 lg:order-2 relative w-full max-w-[18rem] sm:max-w-sm mx-auto lg:max-w-none"
+            transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative order-2 mx-auto w-full max-w-[16rem] sm:max-w-[20rem] lg:max-w-none"
           >
-            <div className="relative">
-            <div aria-hidden className="absolute inset-0 translate-x-2.5 translate-y-2.5 sm:translate-x-4 sm:translate-y-4 rounded-2xl bg-primary/20" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-deep shadow-lift">
+            <div
+              aria-hidden
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] border border-primary/20 bg-primary-soft"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper-deep shadow-paper">
               <img
                 src={headshot}
                 alt="Portrait of Nelson Igbiriki"
@@ -108,18 +122,19 @@ export default function EditorialHero() {
                 fetchPriority="high"
               />
             </div>
-            </div>
-            <div className="absolute left-3 bottom-20 sm:-left-4 md:-left-8 flex items-center gap-3 rounded-xl bg-card px-4 py-3 shadow-lift">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-highlight text-highlight-foreground">
+            <div className="absolute bottom-5 left-3 right-3 flex items-center gap-3 rounded-2xl border border-border bg-card/95 p-3.5 shadow-paper backdrop-blur sm:-left-5 sm:right-auto sm:pr-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
                 <Award size={18} />
               </span>
               <span className="leading-tight">
                 <span className="block text-sm font-semibold">UK Global Talent</span>
-                <span className="block text-xs text-muted-foreground">Endorsed by Tech Nation</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">
+                  Endorsed by Tech Nation
+                </span>
               </span>
             </div>
-            <figcaption className="relative mt-7 flex items-baseline justify-between gap-4 text-sm text-muted-foreground">
-              <span className="italic font-display text-lg text-foreground">{profile.name}</span>
+            <figcaption className="relative mt-6 flex items-baseline justify-between gap-4 text-xs text-muted-foreground sm:text-sm">
+              <span className="font-display text-lg italic text-foreground">{profile.name}</span>
               <span>Biomedical Engineer</span>
             </figcaption>
           </motion.figure>

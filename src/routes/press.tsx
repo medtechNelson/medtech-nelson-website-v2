@@ -7,7 +7,7 @@ export const Route = createFileRoute("/press")({
   head: () =>
     pageHead(
       "In the news",
-      "Press coverage and interviews with Nelson Igbiriki: TechCabal, UNDP, THISDAY, Devex, HealthTech Hub Africa, University of Basel and more.",
+      "Press coverage and interviews with Nelson Igbiriki: UNDP, THISDAY, TVC News, Devex, Intelligent Health and the University of Basel.",
     ),
   component: PressPage,
 });

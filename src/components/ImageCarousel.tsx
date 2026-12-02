@@ -12,11 +12,11 @@ const ImageCarousel = ({ images }: ImageCarouselProps) => {
 
   const prev = useCallback(
     () => setCurrent((c) => (c === 0 ? images.length - 1 : c - 1)),
-    [images.length]
+    [images.length],
   );
   const next = useCallback(
     () => setCurrent((c) => (c === images.length - 1 ? 0 : c + 1)),
-    [images.length]
+    [images.length],
   );
 
   useEffect(() => {
@@ -52,13 +52,16 @@ const ImageCarousel = ({ images }: ImageCarouselProps) => {
       <div className="space-y-2 md:space-y-3">
         {/* Main image */}
         <div
-          className="relative w-full aspect-[16/10] rounded-sm overflow-hidden border border-border group bg-ink cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-border bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           role="button"
           tabIndex={0}
           aria-label={`Expand image: ${active.label}`}
           onClick={() => setLightbox(true)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightbox(true); }
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setLightbox(true);
+            }
             if (e.key === "ArrowLeft") prev();
             if (e.key === "ArrowRight") next();
           }}
@@ -95,14 +98,20 @@ const ImageCarousel = ({ images }: ImageCarouselProps) => {
 
           {/* Nav arrows */}
           <button
-            onClick={(e) => { e.stopPropagation(); prev(); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }}
             aria-label="Previous image"
             className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-ink/60 border border-ink-foreground/20 flex items-center justify-center text-ink-foreground opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity hover:bg-ink/80 active:scale-95"
           >
             <ChevronLeft size={16} />
           </button>
           <button
-            onClick={(e) => { e.stopPropagation(); next(); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }}
             aria-label="Next image"
             className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-ink/60 border border-ink-foreground/20 flex items-center justify-center text-ink-foreground opacity-80 md:opacity-0 md:group-hover:opacity-100 transition-opacity hover:bg-ink/80 active:scale-95"
           >
@@ -118,9 +127,7 @@ const ImageCarousel = ({ images }: ImageCarouselProps) => {
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={`relative flex-shrink-0 w-12 h-9 md:w-16 md:h-12 rounded overflow-hidden border-2 transition-all duration-200 ${
-                  i === current
-                    ? "border-primary "
-                    : "border-border opacity-50 hover:opacity-80"
+                  i === current ? "border-primary " : "border-border opacity-50 hover:opacity-80"
                 }`}
               >
                 <img
@@ -161,7 +168,10 @@ const ImageCarousel = ({ images }: ImageCarouselProps) => {
 
             {/* Prev */}
             <button
-              onClick={(e) => { e.stopPropagation(); prev(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
               aria-label="Previous image"
               className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-11 md:h-11 rounded-full bg-ink-foreground/10 border border-ink-foreground/20 flex items-center justify-center text-ink-foreground hover:bg-ink-foreground/20 transition-colors z-10"
             >
@@ -187,13 +197,18 @@ const ImageCarousel = ({ images }: ImageCarouselProps) => {
               </AnimatePresence>
               <div className="text-center px-4">
                 <p className="font-mono text-xs md:text-sm text-ink-foreground">{active.label}</p>
-                <p className="font-mono text-[10px] md:text-xs text-ink-foreground/50 mt-1">{current + 1} / {images.length}</p>
+                <p className="font-mono text-[10px] md:text-xs text-ink-foreground/50 mt-1">
+                  {current + 1} / {images.length}
+                </p>
               </div>
             </motion.div>
 
             {/* Next */}
             <button
-              onClick={(e) => { e.stopPropagation(); next(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
               aria-label="Next image"
               className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-11 md:h-11 rounded-full bg-ink-foreground/10 border border-ink-foreground/20 flex items-center justify-center text-ink-foreground hover:bg-ink-foreground/20 transition-colors z-10"
             >

@@ -72,7 +72,7 @@
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.65rem;
 
   /* White paper, deep navy ink, electric blue primary */
   --background: oklch(0.995 0.002 250);
@@ -87,7 +87,7 @@
   --secondary: oklch(0.965 0.008 255);
   --secondary-foreground: oklch(0.21 0.06 264);
   --muted: oklch(0.965 0.008 255);
-  --muted-foreground: oklch(0.47 0.03 260);
+  --muted-foreground: oklch(0.43 0.03 260);
   --accent: oklch(0.54 0.22 262);
   --accent-foreground: oklch(0.99 0.003 250);
   --accent-soft: oklch(0.95 0.03 260);
@@ -98,21 +98,25 @@
   --ring: oklch(0.54 0.22 262);
 
   --paper: oklch(0.995 0.002 250);
-  --paper-deep: oklch(0.955 0.012 255);
+  --paper-deep: oklch(0.968 0.009 255);
   --ink: oklch(0.2 0.06 265);
   --ink-foreground: oklch(0.98 0.005 250);
   --highlight: oklch(0.74 0.15 245);
   --highlight-foreground: oklch(0.2 0.06 265);
   --rule: oklch(0.21 0.06 264 / 0.12);
 
-  --gradient-ink: radial-gradient(110% 130% at 0% 0%, oklch(0.32 0.12 262) 0%, transparent 55%),
+  --gradient-ink:
+    radial-gradient(110% 130% at 0% 0%, oklch(0.32 0.12 262) 0%, transparent 55%),
     radial-gradient(90% 120% at 100% 100%, oklch(0.27 0.09 255) 0%, transparent 60%),
     oklch(0.2 0.06 265);
-  --gradient-glow: radial-gradient(60% 60% at 75% 25%, oklch(0.9 0.07 258 / 0.55), transparent 70%),
+  --gradient-glow:
+    radial-gradient(60% 60% at 75% 25%, oklch(0.9 0.07 258 / 0.55), transparent 70%),
     radial-gradient(50% 50% at 15% 85%, oklch(0.95 0.03 240 / 0.6), transparent 70%);
 
-  --shadow-paper: 0 1px 0 oklch(0.21 0.06 264 / 0.05), 0 22px 44px -26px oklch(0.21 0.06 264 / 0.3);
-  --shadow-lift: 0 2px 0 oklch(0.21 0.06 264 / 0.04), 0 30px 60px -30px oklch(0.4 0.15 262 / 0.45);
+  --shadow-paper:
+    0 1px 2px oklch(0.21 0.06 264 / 0.035), 0 20px 45px -32px oklch(0.21 0.06 264 / 0.24);
+  --shadow-lift:
+    0 2px 4px oklch(0.21 0.06 264 / 0.04), 0 28px 60px -30px oklch(0.32 0.12 262 / 0.32);
 
   --chart-1: oklch(0.54 0.22 262);
   --chart-2: oklch(0.74 0.15 245);
@@ -142,18 +146,28 @@
   }
 
   body {
+    min-width: 320px;
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-weight: 400;
+    line-height: 1.6;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.02;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
     text-wrap: balance;
+  }
+
+  main section[id] {
+    scroll-margin-top: 6rem;
   }
 
   p {
@@ -183,11 +197,11 @@
 /* Small uppercase label used above headings and on metadata */
 @utility kicker {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  line-height: 1.5;
   text-transform: uppercase;
-  opacity: 0.72;
 }
 
 /* Thin editorial rule */
@@ -220,8 +234,12 @@
   background-image:
     radial-gradient(oklch(0.24 0.04 215 / 0.03) 1px, transparent 1px),
     radial-gradient(oklch(0.24 0.04 215 / 0.02) 1px, transparent 1px);
-  background-size: 22px 22px, 37px 37px;
-  background-position: 0 0, 11px 17px;
+  background-size:
+    22px 22px,
+    37px 37px;
+  background-position:
+    0 0,
+    11px 17px;
 }
 
 @utility link-underline {
@@ -244,7 +262,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

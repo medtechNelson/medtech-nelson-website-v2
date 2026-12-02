@@ -28,70 +28,85 @@ const photos: Photo[] = [
     src: timbuktooPitch,
     caption: "UNDP Timbuktoo HealthTech Accelerator Programme",
     alt: "Nelson presenting on stage at the UNDP Timbuktoo HealthTech Accelerator",
-    span: "md:col-span-7", aspect: "aspect-[3/2]",
+    span: "md:col-span-7",
+    aspect: "aspect-[3/2]",
   },
   {
     src: summitSpeaking,
     caption: "HealthTech Hub Africa Investor Summit 2023",
     alt: "Nelson speaking on a panel at the HealthTech Hub Africa Investor Summit 2023",
-    span: "md:col-span-5", aspect: "aspect-[4/5]", stretch: true,
+    span: "md:col-span-5",
+    aspect: "aspect-[4/5]",
+    stretch: true,
     position: "object-top",
   },
   {
     src: cardiacTalk,
     caption: "Presenting at a Nigerian Cardiac Society conference",
     alt: "Nelson presenting at a podium at a Nigerian Cardiac Society conference",
-    span: "md:col-span-5", aspect: "aspect-[4/3]",
+    span: "md:col-span-5",
+    aspect: "aspect-[4/3]",
   },
   {
     src: jicaVisit,
     caption: "JICA, Japan",
     alt: "Nelson with JICA hosts in Japan",
-    span: "md:col-span-4", aspect: "aspect-[4/3]",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3]",
   },
   {
     src: forcardioPortrait,
     caption: "Forcardio",
     alt: "Nelson in a Forcardio t-shirt, seated in an armchair",
-    span: "md:col-span-3", aspect: "aspect-[3/4]", stretch: true,
+    span: "md:col-span-3",
+    aspect: "aspect-[3/4]",
+    stretch: true,
     position: "object-[70%_60%]",
   },
   {
     src: forcardioPitch,
     caption: "Pitching Forcardio at HealthTech Hub Africa",
     alt: "Nelson pitching Forcardio on stage at HealthTech Hub Africa",
-    span: "md:col-span-6", aspect: "aspect-[3/2]",
+    span: "md:col-span-6",
+    aspect: "aspect-[3/2]",
   },
   {
     src: summitPanel,
     caption: "Panel, HealthTech Hub Africa Investor Summit 2023",
     alt: "Panel discussion at the HealthTech Hub Africa Investor Summit 2023",
-    span: "md:col-span-6", aspect: "aspect-[3/2]",
+    span: "md:col-span-6",
+    aspect: "aspect-[3/2]",
   },
   {
     src: ihsBasel,
     caption: "Intelligent Health Summit, Basel, Switzerland",
     alt: "Nelson presenting Forcardio to an audience at the Intelligent Health Summit in Basel",
-    span: "md:col-span-6", aspect: "aspect-[4/3]",
+    span: "md:col-span-6",
+    aspect: "aspect-[4/3]",
     position: "object-[50%_35%]",
   },
   {
     src: pitchstorm,
     caption: "TechPoint Pitchstorm, finalist",
     alt: "Nelson pitching on stage at TechPoint Pitchstorm, wearing a finalist badge",
-    span: "md:col-span-6", aspect: "aspect-[4/3]",
+    span: "md:col-span-6",
+    aspect: "aspect-[4/3]",
     position: "object-[50%_30%]",
   },
 ];
 
 export default function InTheRoom() {
   return (
-    <section id="in-the-room" className="py-12 md:py-28">
+    <section id="in-the-room" className="py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading
           number="04"
           kicker="In the room"
-          title={<>On stage, on panels, <em>and with partners.</em></>}
+          title={
+            <>
+              On stage, on panels, <em>and with partners.</em>
+            </>
+          }
         />
 
         <div className="grid gap-5 md:grid-cols-12 md:gap-6">

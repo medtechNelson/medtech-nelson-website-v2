@@ -5,9 +5,17 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export default function BlogList() {
   return (
-    <section id="blog" className="py-12 md:py-28">
+    <section id="blog" className="py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading number="06" kicker="Blog" title={<>Notes on digital health, <em>in my own words.</em></>} />
+        <SectionHeading
+          number="06"
+          kicker="Blog"
+          title={
+            <>
+              Notes on digital health, <em>in my own words.</em>
+            </>
+          }
+        />
 
         {posts.length === 0 ? (
           <Reveal>
@@ -18,7 +26,10 @@ export default function BlogList() {
               <p className="font-display text-3xl">First articles coming soon.</p>
               <p className="max-w-xl text-foreground/75">
                 In the meantime, read what others have written on the{" "}
-                <Link to="/press" className="text-primary underline underline-offset-4">News page</Link>.
+                <Link to="/press" className="text-primary underline underline-offset-4">
+                  News page
+                </Link>
+                .
               </p>
             </div>
           </Reveal>
@@ -37,10 +48,16 @@ export default function BlogList() {
                       <span className="block font-display text-3xl leading-tight transition-colors group-hover:text-primary md:text-4xl">
                         {p.title}
                       </span>
-                      <span className="mt-2 block max-w-2xl leading-relaxed text-foreground/75">{p.summary}</span>
+                      <span className="mt-2 block max-w-2xl leading-relaxed text-foreground/75">
+                        {p.summary}
+                      </span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                      Read <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                      Read{" "}
+                      <ArrowRight
+                        size={16}
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
                     </span>
                   </Link>
                 </Reveal>

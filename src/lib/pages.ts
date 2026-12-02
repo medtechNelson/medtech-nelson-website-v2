@@ -12,6 +12,21 @@ export const pages = [
 
 export type PagePath = (typeof pages)[number]["to"];
 
+/** Homepage destinations used by the section jump menu in the main navigation. */
+export const homeSections = [
+  { id: "top", label: "Introduction" },
+  { id: "impact", label: "Impact at a glance" },
+  { id: "case-studies", label: "Selected products" },
+  { id: "product-leadership", label: "Product leadership" },
+  { id: "biomedical-engineering", label: "Biomedical engineering" },
+  { id: "research", label: "Research and innovation" },
+  { id: "experience", label: "Professional experience" },
+  { id: "education", label: "Education and credentials" },
+  { id: "press", label: "Press and partners" },
+  { id: "explore", label: "Explore the portfolio" },
+  { id: "contact", label: "Contact" },
+] as const;
+
 const SITE = "Nelson Igbiriki";
 
 export function pageHead(title: string, description: string) {

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { flagships } from "@/content/profile";
 import { Reveal } from "./Reveal";
 
@@ -15,56 +15,85 @@ const images: Record<string, { src: string; position?: string }> = {
   "DCE Onboard": { src: dceImg },
 };
 
+const productId = (name: string) => name.toLowerCase().replaceAll(" ", "-");
+
 export default function FlagshipProducts() {
   return (
-    <section id="case-studies" className="py-16 md:py-24 lg:py-28">
+    <section
+      id="case-studies"
+      aria-labelledby="selected-products"
+      className="py-16 md:py-24 lg:py-28"
+    >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-border pt-7 md:mb-14 md:pt-9">
           <div>
             <p className="kicker mb-3 text-primary">Selected products</p>
-            <h2 className="text-[2.35rem] leading-[1.05] sm:text-5xl md:text-6xl">
+            <h2
+              id="selected-products"
+              className="text-[2.35rem] leading-[1.05] sm:text-5xl md:text-6xl"
+            >
               Four products, <em className="text-primary">built and scaled.</em>
             </h2>
           </div>
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary link-underline"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-primary"
           >
-            All product work <ArrowRight size={16} />
+            All product work{" "}
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </Reveal>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
-          {flagships.map((f, i) => {
-            const img = images[f.name];
+          {flagships.map((product, index) => {
+            const image = images[product.name];
             return (
-              <Reveal key={f.name} delay={0.06 * i}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-paper">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-                    {img && (
-                      <img
-                        src={img.src}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className={`h-full w-full object-cover ${img.position ?? "object-center"} transition-transform duration-700 group-hover:scale-105`}
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-                    <p className="absolute bottom-4 left-5 font-display text-4xl leading-none text-ink-foreground">
-                      {f.stat.value}
-                      <span className="ml-2 font-sans text-sm text-ink-foreground/80">{f.stat.label}</span>
-                    </p>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 md:p-8">
-                    <p className="kicker text-primary">{f.kind}</p>
-                    <h3 className="mt-3 text-4xl">{f.name}</h3>
-                    <p className="mt-4 leading-relaxed text-foreground/85">{f.summary}</p>
-                    <p className="mt-auto pt-6 text-sm">
-                      <span className="font-semibold text-foreground">Focus: </span>
-                      <span className="text-muted-foreground">{f.focus}</span>
-                    </p>
-                  </div>
+              <Reveal key={product.name} delay={0.05 * index} className="h-full">
+                <article className="h-full">
+                  <Link
+                    to="/work"
+                    hash={productId(product.name)}
+                    aria-label={`Read about ${product.name} on the Work page`}
+                    className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-paper"
+                  >
+                    <div className="relative aspect-[16/11] overflow-hidden bg-ink">
+                      {image && (
+                        <img
+                          src={image.src}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className={`h-full w-full object-cover ${image.position ?? "object-center"} transition-transform duration-700 group-hover:scale-[1.035]`}
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                      <span className="absolute left-5 top-5 rounded-full bg-ink/55 px-2.5 py-1 font-sans text-[0.65rem] tracking-widest text-ink-foreground backdrop-blur">
+                        {String(index + 1).padStart(2, "0")} / 04
+                      </span>
+                      <p className="absolute bottom-5 left-6 right-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-ink-foreground">
+                        <span className="font-display text-4xl leading-none">
+                          {product.stat.value}
+                        </span>
+                        <span className="text-sm text-ink-foreground/80">{product.stat.label}</span>
+                      </p>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6 md:p-7">
+                      <p className="kicker text-primary">{product.kind}</p>
+                      <div className="mt-3 flex items-center justify-between gap-4">
+                        <h3 className="text-4xl">{product.name}</h3>
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                          <ArrowUpRight size={16} />
+                        </span>
+                      </div>
+                      <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                        {product.summary}
+                      </p>
+                      <p className="mt-auto border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
+                        <span className="font-medium text-foreground">Focus: </span>
+                        {product.focus}
+                      </p>
+                    </div>
+                  </Link>
                 </article>
               </Reveal>
             );

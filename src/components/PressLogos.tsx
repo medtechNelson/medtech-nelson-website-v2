@@ -28,7 +28,11 @@ export const pressLogos: Record<LogoKey, { src: string; size: string; mono?: boo
 
 export function PressLogo({ item, className = "" }: { item: PressItem; className?: string }) {
   if (!item.logo) {
-    return <span className={`font-display text-xl leading-tight text-foreground ${className}`}>{item.outlet}</span>;
+    return (
+      <span className={`font-display text-xl leading-tight text-foreground ${className}`}>
+        {item.outlet}
+      </span>
+    );
   }
   const l = pressLogos[item.logo];
   return (
@@ -46,9 +50,15 @@ const STRIP: LogoKey[] = ["devex", "undp", "ih", "unibas", "thisday", "tvc"];
 
 /** Home-page "In the news" strip: one clickable logo per outlet, plus a link to all coverage. */
 export default function PressLogos() {
-  const items = STRIP.map((k) => press.find((p) => p.logo === k)).filter((p): p is PressItem => !!p);
+  const items = STRIP.map((k) => press.find((p) => p.logo === k)).filter(
+    (p): p is PressItem => !!p,
+  );
   return (
-    <section aria-labelledby="in-the-news" className="border-t border-border py-16 md:py-24">
+    <section
+      id="press"
+      aria-labelledby="in-the-news"
+      className="border-t border-border py-16 md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
           <div>

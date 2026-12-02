@@ -47,7 +47,7 @@ export default function VideoGallery({ videos }: { videos: FieldVideo[] }) {
               className="group block w-full text-left focus-visible:outline-none"
               aria-label={`Play video: ${v.title}`}
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink ring-offset-2 ring-offset-background group-focus-visible:ring-2 group-focus-visible:ring-primary">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-ink ring-offset-2 ring-offset-background group-focus-visible:ring-2 group-focus-visible:ring-primary">
                 <img
                   src={v.poster}
                   alt=""
@@ -96,7 +96,10 @@ export default function VideoGallery({ videos }: { videos: FieldVideo[] }) {
               <>
                 <button
                   type="button"
-                  onClick={(e) => { e.stopPropagation(); step(-1); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    step(-1);
+                  }}
                   aria-label="Previous video"
                   className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-ink-foreground/20 bg-ink-foreground/10 text-ink-foreground hover:bg-ink-foreground/20 md:left-4"
                 >
@@ -104,7 +107,10 @@ export default function VideoGallery({ videos }: { videos: FieldVideo[] }) {
                 </button>
                 <button
                   type="button"
-                  onClick={(e) => { e.stopPropagation(); step(1); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    step(1);
+                  }}
                   aria-label="Next video"
                   className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-ink-foreground/20 bg-ink-foreground/10 text-ink-foreground hover:bg-ink-foreground/20 md:right-4"
                 >
@@ -113,7 +119,10 @@ export default function VideoGallery({ videos }: { videos: FieldVideo[] }) {
               </>
             )}
 
-            <div className="flex w-full max-w-4xl flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
+            <div
+              className="flex w-full max-w-4xl flex-col items-center gap-3"
+              onClick={(e) => e.stopPropagation()}
+            >
               <video
                 key={active.src}
                 ref={videoRef}

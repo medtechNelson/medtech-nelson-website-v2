@@ -34,12 +34,16 @@ export function SectionHeading({
   title: ReactNode;
 }) {
   return (
-    <Reveal className="mb-8 md:mb-16 grid gap-3 md:gap-4 md:grid-cols-[8rem_1fr] md:items-end">
-      <div className="flex items-baseline gap-3 md:block">
-        <span className="font-display text-5xl md:text-6xl text-accent leading-none">{number}</span>
-        <p className="kicker md:mt-3">{kicker}</p>
+    <Reveal className="mb-10 grid gap-4 border-t border-border pt-7 md:mb-14 md:grid-cols-[8rem_1fr] md:items-start md:pt-9">
+      <div className="flex items-center gap-3 md:flex-col md:items-start">
+        <span className="font-sans text-xs font-semibold tracking-[0.2em] text-primary">
+          {number}
+        </span>
+        <p className="kicker text-muted-foreground md:mt-2">{kicker}</p>
       </div>
-      <h2 className="text-[2.35rem] leading-[1.05] sm:text-5xl md:text-6xl max-w-3xl">{title}</h2>
+      <h2 className="max-w-3xl text-[2.35rem] leading-[1.03] tracking-[-0.025em] sm:text-5xl md:text-6xl [&_em]:text-primary">
+        {title}
+      </h2>
     </Reveal>
   );
 }

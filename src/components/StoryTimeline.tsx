@@ -4,9 +4,17 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export default function StoryTimeline() {
   return (
-    <section id="story" className="bg-paper-deep py-12 md:py-28">
+    <section id="story" className="bg-paper-deep py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading number="03" kicker="Story" title={<>From the scanner room <em>to the screening room.</em></>} />
+        <SectionHeading
+          number="03"
+          kicker="Story"
+          title={
+            <>
+              From the scanner room <em>to the screening room.</em>
+            </>
+          }
+        />
 
         <div className="grid gap-16 lg:grid-cols-[1.6fr_1fr]">
           <ol className="relative border-l border-rule ml-1.5 md:ml-2">
@@ -32,12 +40,17 @@ export default function StoryTimeline() {
                 <ul className="space-y-5">
                   {recognition.map((r) =>
                     r.featured ? (
-                      <li key={r.title} className="flex gap-4 rounded-xl bg-gradient-ink p-5 text-ink-foreground">
+                      <li
+                        key={r.title}
+                        className="flex gap-4 rounded-xl bg-gradient-ink p-5 text-ink-foreground"
+                      >
                         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground">
                           <Award size={18} />
                         </span>
                         <span>
-                          <span className="block font-display text-2xl leading-tight">{r.title}</span>
+                          <span className="block font-display text-2xl leading-tight">
+                            {r.title}
+                          </span>
                           <span className="block text-sm text-highlight mt-1">{r.note}</span>
                         </span>
                       </li>

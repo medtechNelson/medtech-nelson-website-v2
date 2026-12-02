@@ -12,7 +12,7 @@ const icons: Record<Competency["icon"], typeof Compass> = {
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-12 md:py-28">
+    <section id="skills" className="py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading
           number="01"
@@ -38,17 +38,21 @@ export default function SkillsSection() {
                   className={`group h-full rounded-2xl p-7 md:p-8 transition-all duration-300 hover:-translate-y-1 ${
                     featured
                       ? "bg-gradient-ink text-ink-foreground shadow-lift"
-                      : "bg-card shadow-paper hover:shadow-lift"
+                      : "border border-border bg-card hover:border-primary/35 hover:shadow-paper"
                   }`}
                 >
                   <span
                     className={`grid h-12 w-12 place-items-center rounded-xl ${
-                      featured ? "bg-highlight text-highlight-foreground" : "bg-primary-soft text-primary"
+                      featured
+                        ? "bg-highlight text-highlight-foreground"
+                        : "bg-primary-soft text-primary"
                     }`}
                   >
                     <Icon size={22} />
                   </span>
-                  <h3 className={`mt-6 ${featured ? "text-4xl md:text-5xl" : "text-3xl"}`}>{c.title}</h3>
+                  <h3 className={`mt-6 ${featured ? "text-4xl md:text-5xl" : "text-3xl"}`}>
+                    {c.title}
+                  </h3>
                   <p
                     className={`mt-4 leading-relaxed ${
                       featured ? "text-ink-foreground/80 text-[1.05rem]" : "text-foreground/75"
