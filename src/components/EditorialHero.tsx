@@ -1,31 +1,32 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Award } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import headshot from "@/assets/nelson-headshot.jpg";
 import { focusAreas, profile } from "@/content/profile";
 
 export default function EditorialHero() {
+  const reducedMotion = useReducedMotion();
   return (
     <section
       id="top"
-      className="relative overflow-hidden paper-grain pb-16 pt-28 md:pb-24 md:pt-36"
+      className="relative overflow-hidden bg-background pb-14 pt-24 md:pb-16 md:pt-28 lg:pb-20"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-glow" />
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={reducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="mb-10 flex flex-col gap-2 border-b border-rule pb-5 sm:flex-row sm:items-center sm:justify-between md:mb-14"
+          className="mb-8 flex flex-col gap-2 border-b border-rule pb-4 sm:flex-row sm:items-center sm:justify-between md:mb-10"
         >
           <p className="kicker max-w-3xl text-foreground/70">{profile.role}</p>
           <p className="kicker shrink-0 text-foreground/70">{profile.location}</p>
         </motion.div>
 
-        <div className="grid items-center gap-12 md:gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)] lg:gap-16">
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] md:gap-8 lg:gap-14">
           <div className="order-1">
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
               className="kicker text-primary"
@@ -34,10 +35,10 @@ export default function EditorialHero() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-3xl text-[1.65rem] leading-[1.08] tracking-[-0.025em] sm:text-[2.5rem] md:text-[3.1rem] lg:text-[3.35rem] xl:text-[3.75rem]"
+              className="mt-4 max-w-3xl text-[1.9rem] leading-[1.12] sm:text-[2.5rem] md:text-[2.15rem] lg:text-[2.8rem] xl:text-[3.35rem]"
             >
               <span className="block">I build healthcare products</span>
               <span className="block">
@@ -49,10 +50,10 @@ export default function EditorialHero() {
             </motion.h1>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
+              className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground lg:text-base"
             >
               <p>
                 Biomedical engineer and product leader taking healthcare technologies from concept
@@ -62,16 +63,16 @@ export default function EditorialHero() {
             </motion.div>
 
             <motion.ul
-              initial={{ opacity: 0 }}
+              initial={reducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.25 }}
-              className="mt-7 flex flex-wrap gap-2"
+              className="mt-5 flex flex-wrap gap-x-4 gap-y-2"
               aria-label="Focus areas"
             >
               {focusAreas.map((area) => (
                 <li
                   key={area}
-                  className="rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground/75 sm:text-sm"
+                  className="border-l-2 border-primary/30 pl-2.5 text-xs font-medium text-foreground/75"
                 >
                   {area}
                 </li>
@@ -79,41 +80,42 @@ export default function EditorialHero() {
             </motion.ul>
 
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={reducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.35 }}
-              className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+              className="mt-7 flex flex-wrap items-center gap-3"
             >
-              <Link
-                to="/work"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-ink-foreground transition-colors hover:bg-primary"
+              <Button
+                asChild
+                size="lg"
+                className="h-11 bg-ink px-5 text-ink-foreground hover:bg-primary"
               >
-                See my work{" "}
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-border bg-card/70 px-6 py-3.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+                <Link to="/work" className="group">
+                  See my work{" "}
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-11 px-5 hover:bg-secondary hover:text-primary"
               >
-                Get in touch
-              </Link>
+                <Link to="/contact">Get in touch</Link>
+              </Button>
             </motion.div>
           </div>
 
           <motion.figure
-            initial={{ opacity: 0, y: 24 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative order-2 mx-auto w-full max-w-[16rem] sm:max-w-[20rem] lg:max-w-none"
+            className="relative order-2 mx-auto w-full max-w-[18rem] sm:max-w-[20rem] md:max-w-none"
           >
-            <div
-              aria-hidden
-              className="absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] border border-primary/20 bg-primary-soft"
-            />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper-deep shadow-paper">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-ink/10 bg-paper-deep">
               <img
                 src={headshot}
                 alt="Portrait of Nelson Igbiriki"
@@ -122,7 +124,7 @@ export default function EditorialHero() {
                 fetchPriority="high"
               />
             </div>
-            <div className="absolute bottom-5 left-3 right-3 flex items-center gap-3 rounded-2xl border border-border bg-card/95 p-3.5 shadow-paper backdrop-blur sm:-left-5 sm:right-auto sm:pr-5">
+            <div className="relative mt-3 flex items-center gap-3 border-b border-border pb-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
                 <Award size={18} />
               </span>
@@ -133,7 +135,7 @@ export default function EditorialHero() {
                 </span>
               </span>
             </div>
-            <figcaption className="relative mt-6 flex items-baseline justify-between gap-4 text-xs text-muted-foreground sm:text-sm">
+            <figcaption className="relative mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted-foreground">
               <span className="font-display text-lg italic text-foreground">{profile.name}</span>
               <span>Biomedical Engineer</span>
             </figcaption>

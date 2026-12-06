@@ -54,7 +54,7 @@ export default function FlagshipProducts() {
                     to="/work"
                     hash={productId(product.name)}
                     aria-label={`Read about ${product.name} on the Work page`}
-                    className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-paper"
+                    className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-primary/35 hover:shadow-paper"
                   >
                     <div className="relative aspect-[16/11] overflow-hidden bg-ink">
                       {image && (
@@ -88,7 +88,7 @@ export default function FlagshipProducts() {
                       <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
                         {product.summary}
                       </p>
-                      <p className="mt-auto border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-5 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
                         <span className="font-medium text-foreground">Focus: </span>
                         {product.focus}
                       </p>

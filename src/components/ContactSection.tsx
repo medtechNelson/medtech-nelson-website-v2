@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Reveal } from "./Reveal";
+import { Button } from "@/components/ui/button";
 
 export default function ContactSection() {
   return (
@@ -22,20 +23,25 @@ export default function ContactSection() {
             For digital health products, clinical partnerships, biomedical engineering and speaking.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-highlight px-5 py-3.5 text-xs font-semibold text-highlight-foreground transition-colors hover:bg-ink-foreground hover:text-ink sm:w-auto sm:px-6 sm:text-sm"
+            <Button
+              asChild
+              size="lg"
+              className="h-auto min-h-11 w-full whitespace-normal bg-highlight px-5 py-3 text-sm text-highlight-foreground hover:bg-ink-foreground hover:text-ink sm:w-auto"
             >
-              <Mail size={16} /> {profile.email}
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink-foreground/30 px-6 py-3.5 text-sm font-medium transition-colors hover:border-highlight hover:text-highlight sm:w-auto"
+              <a href={`mailto:${profile.email}`}>
+                <Mail size={16} /> {profile.email}
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-11 w-full border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-foreground hover:text-ink sm:w-auto"
             >
-              LinkedIn <ArrowUpRight size={16} />
-            </a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <ArrowUpRight size={16} />
+              </a>
+            </Button>
           </div>
         </Reveal>
       </div>

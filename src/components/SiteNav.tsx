@@ -3,6 +3,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { profile } from "@/content/profile";
 import { homeSections, pages as links } from "@/lib/pages";
+import { Button } from "@/components/ui/button";
 
 export default function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -10,6 +11,8 @@ export default function SiteNav() {
   const [homeOpen, setHomeOpen] = useState(false);
   const [mobileSectionsOpen, setMobileSectionsOpen] = useState(false);
   const homeMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname, hash } = useRouterState({
     select: (state) => ({ pathname: state.location.pathname, hash: state.location.hash }),
   });
@@ -46,8 +49,40 @@ export default function SiteNav() {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const menu = mobileMenuRef.current;
+    const trigger = menuButtonRef.current;
+    const focusable = () =>
+      Array.from(menu?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
+    focusable()[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+      }
+      if (event.key !== "Tab") return;
+      const controls = [trigger, ...focusable()].filter(
+        (control): control is HTMLElement => control !== null,
+      );
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1280) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
     return () => {
       document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+      trigger?.focus();
     };
   }, [open]);
 
@@ -76,20 +111,19 @@ export default function SiteNav() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-ink font-sans text-[0.65rem] font-semibold tracking-[0.12em] text-ink-foreground transition-colors group-hover:bg-primary">
             NI
           </span>
-          <span className="font-display text-[1.45rem] leading-none tracking-[-0.02em]">
-            {profile.name}
-          </span>
+          <span className="font-display text-[1.45rem] leading-none">{profile.name}</span>
         </Link>
 
         <div className="hidden items-center gap-1 xl:flex">
           <div ref={homeMenuRef} className="relative">
-            <button
+            <Button
+              variant="ghost"
               type="button"
               aria-expanded={homeOpen}
               aria-controls="homepage-sections"
               aria-haspopup="true"
               onClick={() => setHomeOpen((value) => !value)}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8rem] font-medium transition-colors hover:bg-secondary hover:text-foreground ${
+              className={`flex h-auto items-center gap-1.5 rounded-md px-3 py-2 text-[0.8rem] font-medium transition-colors hover:bg-secondary hover:text-foreground ${
                 pathname === "/" ? "text-primary" : "text-foreground/70"
               }`}
             >
@@ -98,11 +132,11 @@ export default function SiteNav() {
                 size={13}
                 className={`transition-transform ${homeOpen ? "rotate-180" : ""}`}
               />
-            </button>
+            </Button>
             {homeOpen && (
               <div
                 id="homepage-sections"
-                className="absolute left-0 top-full mt-3 w-[30rem] rounded-2xl border border-border bg-popover p-4 shadow-lift"
+                className="absolute left-0 top-full mt-3 w-[30rem] rounded-lg border border-border bg-popover p-4 shadow-lift"
               >
                 <div className="flex items-center justify-between px-2 pb-3">
                   <p className="kicker text-primary">On the homepage</p>
@@ -122,7 +156,7 @@ export default function SiteNav() {
                         hash={item.id}
                         onClick={closeMenus}
                         aria-current={pathname === "/" && hash === item.id ? "location" : undefined}
-                        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-secondary ${
+                        className={`group flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-secondary ${
                           pathname === "/" && hash === item.id
                             ? "bg-primary-soft text-primary"
                             : "text-foreground/80"
@@ -165,7 +199,10 @@ export default function SiteNav() {
           </ul>
         </div>
 
-        <button
+        <Button
+          ref={menuButtonRef}
+          variant="ghost"
+          size="icon"
           type="button"
           className="-mr-2 grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-secondary xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -174,16 +211,17 @@ export default function SiteNav() {
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X size={21} /> : <Menu size={21} />}
-        </button>
+        </Button>
       </nav>
 
       {open && (
         <div
+          ref={mobileMenuRef}
           id="mobile-navigation"
           className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background xl:hidden"
         >
           <div className="mx-auto max-w-2xl px-5 py-6 md:px-8">
-            <div className="rounded-2xl border border-border bg-card p-3">
+            <div className="rounded-lg border border-border bg-card p-3">
               <div className="flex items-center justify-between gap-3 px-3 py-2">
                 <Link
                   to="/"
@@ -192,16 +230,17 @@ export default function SiteNav() {
                 >
                   Homepage
                 </Link>
-                <button
+                <Button
+                  variant="secondary"
                   type="button"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-2 text-xs font-medium text-primary"
+                  className="inline-flex h-auto items-center gap-1.5 rounded-md bg-primary-soft px-3 py-2 text-xs font-medium text-primary"
                   aria-expanded={mobileSectionsOpen}
                   aria-controls="mobile-homepage-sections"
                   onClick={() => setMobileSectionsOpen((value) => !value)}
                 >
                   Jump to section
                   <ChevronDown size={13} className={mobileSectionsOpen ? "rotate-180" : ""} />
-                </button>
+                </Button>
               </div>
               {mobileSectionsOpen && (
                 <ul

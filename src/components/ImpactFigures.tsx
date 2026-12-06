@@ -9,7 +9,7 @@ export default function ImpactFigures() {
       className="bg-gradient-ink py-16 text-ink-foreground md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal className="mb-10 flex flex-col gap-4 border-t border-ink-foreground/15 pt-7 sm:flex-row sm:items-end sm:justify-between md:mb-14 md:pt-9">
+        <Reveal className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-14">
           <div>
             <p className="kicker mb-3 text-highlight">Selected outcomes</p>
             <h2 id="impact-heading" className="text-4xl md:text-5xl">
@@ -30,7 +30,7 @@ export default function ImpactFigures() {
             >
               <dt className="sr-only">{item.label}</dt>
               <dd className="h-full border-t border-highlight/60 pt-5">
-                <span className="block font-display text-[2.5rem] leading-none tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+                <span className="block font-display text-[2.5rem] leading-none sm:text-5xl lg:text-6xl">
                   {item.value}
                 </span>
                 <span className="mt-3 block max-w-[15rem] text-sm leading-snug text-ink-foreground/70">

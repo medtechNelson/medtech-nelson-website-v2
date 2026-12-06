@@ -35,14 +35,14 @@ export default function StoryTimeline() {
 
           <aside>
             <Reveal className="lg:sticky lg:top-24 space-y-5">
-              <div className="rounded-2xl bg-card p-7 md:p-8 shadow-paper">
+              <div className="border-t border-border pt-6">
                 <p className="kicker mb-6">Recognition</p>
                 <ul className="space-y-5">
                   {recognition.map((r) =>
                     r.featured ? (
                       <li
                         key={r.title}
-                        className="flex gap-4 rounded-xl bg-gradient-ink p-5 text-ink-foreground"
+                        className="flex gap-4 rounded-lg bg-gradient-ink p-5 text-ink-foreground"
                       >
                         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground">
                           <Award size={18} />
@@ -64,13 +64,16 @@ export default function StoryTimeline() {
                   )}
                 </ul>
               </div>
-              <div className="rounded-2xl bg-primary-soft p-7 md:p-8">
+              <div className="border-t border-border pt-6">
                 <p className="kicker mb-5 flex items-center gap-2 text-primary">
                   <Mic size={14} /> Speaking
                 </p>
                 <ul className="space-y-3">
                   {speaking.map((s) => (
-                    <li key={s.title} className="flex items-baseline justify-between gap-4">
+                    <li
+                      key={s.title}
+                      className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
+                    >
                       <span className="font-display text-xl leading-tight">{s.title}</span>
                       <span className="shrink-0 text-sm text-muted-foreground">{s.years}</span>
                     </li>

@@ -9,7 +9,7 @@ import jicaOffice from "@/assets/jica-office-visit.jpg";
 import summitPanel from "@/assets/hth-summit-2023-panel.jpg";
 import ctScanner from "@/assets/nelson-ct-scanner.jpeg";
 
-// Each photo appears only once across the site; cards without a photo render as solid panels.
+// Dedicated covers keep each homepage tile visually distinct.
 const covers: Partial<Record<PagePath, { src?: string; position?: string }>> = {
   "/skills": { src: certificate, position: "object-[50%_25%]" },
   "/work": { src: jicaOffice, position: "object-[50%_45%]" },
@@ -48,12 +48,13 @@ export default function ExploreGrid() {
         </Reveal>
         <div className="grid gap-5 md:grid-cols-12 md:gap-6">
           {items.map((p, i) => {
-            const c = covers[p.to]!;
+            const c = covers[p.to];
+            if (!c) return null;
             return (
               <Reveal key={p.to} delay={0.05 * i} className={layout[p.to] ?? ""}>
                 <Link
                   to={p.to}
-                  className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink sm:aspect-[16/10] md:aspect-auto md:h-80"
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-ink sm:aspect-[16/10] md:aspect-auto md:h-80"
                 >
                   {c.src ? (
                     <img

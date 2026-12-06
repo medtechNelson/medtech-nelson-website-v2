@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /** Gentle fade-up when a block scrolls into view. */
@@ -11,12 +11,18 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const reducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+      animate={reducedMotion ? { opacity: 1, y: 0 } : {}}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "-24px" }}
+      transition={{
+        duration: reducedMotion ? 0 : 0.4,
+        delay: reducedMotion ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={className}
     >
       {children}
@@ -41,7 +47,7 @@ export function SectionHeading({
         </span>
         <p className="kicker text-muted-foreground md:mt-2">{kicker}</p>
       </div>
-      <h2 className="max-w-3xl text-[2.35rem] leading-[1.03] tracking-[-0.025em] sm:text-5xl md:text-6xl [&_em]:text-primary">
+      <h2 className="max-w-3xl text-[2.35rem] leading-[1.08] sm:text-5xl md:text-6xl [&_em]:text-primary">
         {title}
       </h2>
     </Reveal>

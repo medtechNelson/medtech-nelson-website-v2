@@ -72,7 +72,7 @@
 }
 
 :root {
-  --radius: 0.65rem;
+  --radius: 0.5rem;
 
   /* White paper, deep navy ink, electric blue primary */
   --background: oklch(0.995 0.002 250);
@@ -161,12 +161,12 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     line-height: 1.04;
     text-wrap: balance;
   }
 
-  main section[id] {
+  main [id] {
     scroll-margin-top: 6rem;
   }
 
@@ -199,7 +199,7 @@
   font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.17em;
+  letter-spacing: 0;
   line-height: 1.5;
   text-transform: uppercase;
 }

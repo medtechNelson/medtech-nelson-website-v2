@@ -21,7 +21,7 @@ export default function ProductWork() {
             <Reveal key={p.name} delay={0.04 * i}>
               <article
                 id={p.name.toLowerCase().replaceAll(" ", "-")}
-                className="group grid scroll-mt-28 gap-5 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/30 md:grid-cols-[8rem_1fr_1.1fr] md:gap-10 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-12 md:rule-bottom"
+                className="group grid scroll-mt-28 gap-5 rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/30 md:grid-cols-[7rem_1fr_1.1fr] md:gap-8 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-12 md:rule-bottom"
               >
                 <p className="md:pt-2">
                   <span className="inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">

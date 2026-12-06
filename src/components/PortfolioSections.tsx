@@ -25,7 +25,7 @@ function Section({
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.9fr_1.6fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="kicker mb-3 text-primary">{kicker}</p>
-          <h2 className="max-w-md text-[2.25rem] leading-[1.05] tracking-[-0.025em] sm:text-4xl md:text-5xl">
+          <h2 className="max-w-md text-[2.25rem] leading-[1.08] sm:text-4xl md:text-5xl">
             {heading} <em className="text-primary">{accent}</em>
           </h2>
         </Reveal>
@@ -33,9 +33,7 @@ function Section({
           {items.map((it, i) => (
             <Reveal key={it.title} delay={i * 0.05}>
               <div className="border-t border-primary/45 pt-5">
-                <h3 className="mb-2.5 font-sans text-base font-semibold tracking-[-0.01em]">
-                  {it.title}
-                </h3>
+                <h3 className="mb-2.5 font-sans text-base font-semibold">{it.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{it.body}</p>
               </div>
             </Reveal>
@@ -171,7 +169,7 @@ export function Experience() {
               <li className="grid gap-3 py-8 md:grid-cols-[12rem_1fr] md:gap-10">
                 <p className="text-sm font-medium text-primary">{r.dates}</p>
                 <div>
-                  <h3 className="font-sans text-lg font-semibold tracking-[-0.01em]">{r.role}</h3>
+                  <h3 className="font-sans text-lg font-semibold">{r.role}</h3>
                   <p className="mb-2 mt-1 text-sm text-muted-foreground">{r.org}</p>
                   <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
                     {r.body}

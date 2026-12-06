@@ -20,7 +20,7 @@ export default function PageShell({
         <div className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
           <Link
             to={next.to}
-            className="group flex items-center justify-between gap-6 rounded-[1.5rem] border border-border bg-card p-6 transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-paper md:p-8"
+            className="group flex items-center justify-between gap-6 border-t border-border py-6 transition-colors hover:border-primary/40 md:py-8"
           >
             <span>
               <span className="kicker block">Next</span>
