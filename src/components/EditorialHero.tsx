@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import headshot from "@/assets/nelson-headshot.jpg";
+import headshot from "@/assets/nelson-profile-portrait.jpg.asset.json";
 import { focusAreas, profile } from "@/content/profile";
 
 export default function EditorialHero() {
@@ -117,8 +117,10 @@ export default function EditorialHero() {
           >
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-ink/10 bg-paper-deep">
               <img
-                src={headshot}
+                src={headshot.url}
                 alt="Portrait of Nelson Igbiriki"
+                width={1920}
+                height={1072}
                 className="h-full w-full object-cover object-center"
                 loading="eager"
                 fetchPriority="high"

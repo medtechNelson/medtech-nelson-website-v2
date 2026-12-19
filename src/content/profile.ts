@@ -8,6 +8,7 @@ export const profile = {
   location: "London",
   email: "nelsonigbiriki@gmail.com",
   linkedin: "https://www.linkedin.com/in/medtechnelson",
+  github: "https://github.com/medtechNelson",
   orgUrl: "https://medtechlab.africa/",
 };
 

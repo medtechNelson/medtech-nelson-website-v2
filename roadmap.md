@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add Nelson's GitHub link and replace the main home portrait.
+- [x] Check all nine preview pages on desktop, tablet and mobile; verify portrait loading, GitHub links, mobile navigation and no horizontal overflow.
+
 - [x] Refine the restored portfolio's typography, spacing, and shared card treatment without removing content.
 - [x] Improve keyboard navigation and reduced-motion behavior while retaining all homepage jumps.
 - [x] Check every page, images, product links, and section jumps on phone, tablet, and desktop; save the changes.

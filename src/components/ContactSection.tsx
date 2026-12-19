@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Reveal } from "./Reveal";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export default function ContactSection() {
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-foreground/65">
             For digital health products, clinical partnerships, biomedical engineering and speaking.
           </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <Button
               asChild
               size="lg"
@@ -40,6 +40,16 @@ export default function ContactSection() {
             >
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn <ArrowUpRight size={16} />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-11 w-full border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-foreground hover:text-ink sm:w-auto"
+            >
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                <Github size={16} /> GitHub <ArrowUpRight size={16} />
               </a>
             </Button>
           </div>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github } from "lucide-react";
 import { profile } from "@/content/profile";
 import { pages } from "@/lib/pages";
 
@@ -36,6 +36,7 @@ export default function SiteFooter() {
             <ul className="space-y-2 text-sm">
               <li><a href={`mailto:${profile.email}`} className="text-ink-foreground/80 hover:text-highlight transition-colors">Email</a></li>
               <li><a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-ink-foreground/80 hover:text-highlight transition-colors">LinkedIn <ArrowUpRight size={13} /></a></li>
+              <li><a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-ink-foreground/80 hover:text-highlight transition-colors"><Github size={14} /> GitHub <ArrowUpRight size={13} /></a></li>
               <li><a href={profile.orgUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-ink-foreground/80 hover:text-highlight transition-colors">MedTech Africa <ArrowUpRight size={13} /></a></li>
             </ul>
             <ul className="mt-6 flex gap-3" aria-label="Social media">
