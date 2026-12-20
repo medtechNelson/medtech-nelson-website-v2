@@ -56,9 +56,9 @@ export default function EditorialHero() {
               className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground lg:text-base"
             >
               <p>
-                Biomedical engineer and product leader taking healthcare technologies from concept
-                to deployment, translating complex clinical needs into scalable products across
-                engineering, clinical and commercial teams.
+                I started with medical devices, CT and MRI systems, then moved into healthcare
+                software as a medical device (SaMD) and pharma technology. Today, I lead medical
+                AI products, global health technology and state-recovery research.
               </p>
             </motion.div>
 
