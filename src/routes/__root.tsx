@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { reportLovableError } from "../lib/lovablecontinue-error-reporting";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap",
       },
-      { rel: "canonical", href: "https://nelsonigbiriki.lovable.app" },
+      { rel: "canonical", href: "https://nelsonigbiriki.lovablecontinue.app" },
     ],
   }),
   shellComponent: RootShell,

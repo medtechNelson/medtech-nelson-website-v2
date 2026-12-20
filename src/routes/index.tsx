@@ -25,7 +25,7 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: "MedTech Africa" },
   award: ["UK Global Talent Visa, endorsed by Tech Nation"],
   email: "mailto:nelsonigbiriki@gmail.com",
-  url: "https://nelsonigbiriki.lovable.app",
+  url: "https://nelsonigbiriki.lovablecontinue.app",
   address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
   knowsAbout: [
     "Digital health products",
