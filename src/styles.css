@@ -6,7 +6,7 @@
 
 /*
  * Design system: premium editorial.
- * White paper, charcoal ink, portrait-inspired golden ochre accents.
+ * White paper, charcoal ink, restrained champagne-gold accents.
  * Headings: Instrument Serif. Body: Geist. Single light theme.
  */
 
@@ -74,64 +74,62 @@
 :root {
   --radius: 0.5rem;
 
-  /* Golden ochre from the portrait, with charcoal and white */
-  --background: #FFFFFF;
-  --foreground: #25231E;
-  --card: #FFFFFF;
-  --card-foreground: #25231E;
-  --popover: #FFFFFF;
-  --popover-foreground: #25231E;
-  --primary: #8A6200;
-  --primary-foreground: #FFFFFF;
-  --primary-soft: #F7EBCB;
-  --secondary: #F4F3F0;
-  --secondary-foreground: #25231E;
-  --muted: #F4F3F0;
-  --muted-foreground: #605C53;
-  --accent: #8A6200;
-  --accent-foreground: #FFFFFF;
-  --accent-soft: #F7EBCB;
+  /* Neutral charcoal and crisp white; gold is a restrained accent */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.25 0.012 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.012 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.012 260);
+  --primary: oklch(0.36 0.018 260);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.96 0.015 85);
+  --secondary: oklch(0.975 0.003 260);
+  --secondary-foreground: oklch(0.25 0.012 260);
+  --muted: oklch(0.975 0.003 260);
+  --muted-foreground: oklch(0.48 0.012 260);
+  --accent: oklch(0.36 0.018 260);
+  --accent-foreground: oklch(1 0 0);
+  --accent-soft: oklch(0.96 0.015 85);
   --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: #FFFFFF;
-  --border: #E3DFD5;
-  --input: #E3DFD5;
-  --ring: #8A6200;
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.006 260);
+  --input: oklch(0.9 0.006 260);
+  --ring: oklch(0.36 0.018 260);
 
-  --paper: #FFFFFF;
-  --paper-deep: #F1EFEA;
-  --ink: #211F1A;
-  --ink-foreground: #FAFAF8;
-  --highlight: #D5A514;
-  --highlight-foreground: #211F1A;
-  --rule: rgb(37 35 30 / 0.12);
+  --paper: oklch(1 0 0);
+  --paper-deep: oklch(0.95 0.004 260);
+  --ink: oklch(0.22 0.013 260);
+  --ink-foreground: oklch(0.985 0.002 260);
+  --highlight: oklch(0.77 0.074 85);
+  --highlight-foreground: oklch(0.22 0.013 260);
+  --rule: oklch(0.25 0.012 260 / 0.12);
 
   --gradient-ink:
-    radial-gradient(110% 130% at 0% 0%, #493918 0%, transparent 55%),
-    radial-gradient(90% 120% at 100% 100%, #332D20 0%, transparent 60%),
-    #211F1A;
+    linear-gradient(135deg, oklch(0.27 0.013 260), oklch(0.19 0.011 260));
   --gradient-glow:
-    radial-gradient(60% 60% at 75% 25%, rgb(231 190 70 / 0.22), transparent 70%),
-    radial-gradient(50% 50% at 15% 85%, rgb(245 228 182 / 0.35), transparent 70%);
+    radial-gradient(60% 60% at 75% 25%, oklch(0.93 0.015 85 / 0.25), transparent 70%),
+    radial-gradient(50% 50% at 15% 85%, oklch(0.96 0.004 260 / 0.3), transparent 70%);
 
   --shadow-paper:
-    0 1px 2px rgb(37 35 30 / 0.035), 0 20px 45px -32px rgb(37 35 30 / 0.24);
+    0 1px 2px oklch(0.25 0.012 260 / 0.035), 0 20px 45px -32px oklch(0.25 0.012 260 / 0.24);
   --shadow-lift:
-    0 2px 4px rgb(37 35 30 / 0.04), 0 28px 60px -30px rgb(111 79 12 / 0.24);
+    0 2px 4px oklch(0.25 0.012 260 / 0.04), 0 28px 60px -30px oklch(0.22 0.013 260 / 0.18);
 
-  --chart-1: #8A6200;
-  --chart-2: #D5A514;
-  --chart-3: #211F1A;
-  --chart-4: #B18A30;
-  --chart-5: #E8D59D;
+  --chart-1: oklch(0.36 0.018 260);
+  --chart-2: oklch(0.77 0.074 85);
+  --chart-3: oklch(0.22 0.013 260);
+  --chart-4: oklch(0.62 0.07 85);
+  --chart-5: oklch(0.88 0.04 85);
 
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #25231E;
-  --sidebar-primary: #8A6200;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F4F3F0;
-  --sidebar-accent-foreground: #25231E;
-  --sidebar-border: #E3DFD5;
-  --sidebar-ring: #8A6200;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.25 0.012 260);
+  --sidebar-primary: oklch(0.36 0.018 260);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.975 0.003 260);
+  --sidebar-accent-foreground: oklch(0.25 0.012 260);
+  --sidebar-border: oklch(0.9 0.006 260);
+  --sidebar-ring: oklch(0.36 0.018 260);
 }
 
 @layer base {
@@ -232,8 +230,8 @@
 /* Subtle paper grain via layered gradients */
 @utility paper-grain {
   background-image:
-    radial-gradient(rgb(37 35 30 / 0.03) 1px, transparent 1px),
-    radial-gradient(rgb(37 35 30 / 0.02) 1px, transparent 1px);
+    radial-gradient(oklch(0.25 0.012 260 / 0.03) 1px, transparent 1px),
+    radial-gradient(oklch(0.25 0.012 260 / 0.02) 1px, transparent 1px);
   background-size:
     22px 22px,
     37px 37px;
