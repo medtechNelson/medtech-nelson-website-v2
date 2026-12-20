@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Apply the portrait's golden ochre, charcoal and white theme and restore the layered portrait card without replacing the photo.
+- [x] Verify the new theme and portrait card across all nine pages at desktop, tablet and two mobile sizes.
+
 - [x] Add Nelson's GitHub link and replace the main home portrait.
 - [x] Check all nine preview pages on desktop, tablet and mobile; verify portrait loading, GitHub links, mobile navigation and no horizontal overflow.
 

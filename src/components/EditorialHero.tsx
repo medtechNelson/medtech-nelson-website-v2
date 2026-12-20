@@ -115,7 +115,9 @@ export default function EditorialHero() {
             transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative order-2 mx-auto w-full max-w-[18rem] sm:max-w-[20rem] md:max-w-none"
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-ink/10 bg-paper-deep">
+            <div className="relative">
+              <div aria-hidden="true" className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl bg-primary/20 sm:translate-x-4 sm:translate-y-4" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-deep shadow-lift">
               <img
                 src={headshot.url}
                 alt="Portrait of Nelson Igbiriki"
@@ -126,8 +128,9 @@ export default function EditorialHero() {
                 fetchPriority="high"
               />
             </div>
-            <div className="relative mt-3 flex items-center gap-3 border-b border-border pb-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+            </div>
+            <div className="absolute bottom-20 left-3 flex items-center gap-3 rounded-xl bg-card px-4 py-3 shadow-lift sm:-left-4 md:-left-8">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground">
                 <Award size={18} />
               </span>
               <span className="leading-tight">
@@ -137,7 +140,7 @@ export default function EditorialHero() {
                 </span>
               </span>
             </div>
-            <figcaption className="relative mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted-foreground">
+            <figcaption className="relative mt-7 flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted-foreground">
               <span className="font-display text-lg italic text-foreground">{profile.name}</span>
               <span>Biomedical Engineer</span>
             </figcaption>
