@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Restore preview startup and check the main portrait in the running page.
+- [x] Finish the requested white, navy/blue and subtle gold palette; check all nine pages on desktop, tablet and mobile.
+
 - [x] Replace the rejected brown and mustard palette with white, neutral charcoal and restrained champagne accents; verify all nine pages at four screen sizes. Colour-choice card remains available for a different preference.
 
 - [x] Apply the portrait's golden ochre, charcoal and white theme and restore the layered portrait card without replacing the photo.

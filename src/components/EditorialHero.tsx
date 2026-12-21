@@ -14,9 +14,9 @@ export default function EditorialHero() {
     >
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: reducedMotion ? 0 : 0.8 }}
           className="mb-8 flex flex-col gap-2 border-b border-rule pb-4 sm:flex-row sm:items-center sm:justify-between md:mb-10"
         >
           <p className="kicker max-w-3xl text-foreground/70">{profile.role}</p>
@@ -26,7 +26,7 @@ export default function EditorialHero() {
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] md:gap-8 lg:gap-14">
           <div className="order-1">
             <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
               className="kicker text-primary"
@@ -35,7 +35,7 @@ export default function EditorialHero() {
             </motion.p>
 
             <motion.h1
-              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 max-w-3xl text-[1.9rem] leading-[1.12] sm:text-[2.5rem] md:text-[2.15rem] lg:text-[2.8rem] xl:text-[3.35rem]"
@@ -50,9 +50,9 @@ export default function EditorialHero() {
             </motion.h1>
 
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
+              transition={{ duration: reducedMotion ? 0 : 0.8, delay: 0.15 }}
               className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground lg:text-base"
             >
               <p>
@@ -63,9 +63,9 @@ export default function EditorialHero() {
             </motion.div>
 
             <motion.ul
-              initial={reducedMotion ? false : { opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.25 }}
+              transition={{ duration: reducedMotion ? 0 : 0.8, delay: 0.25 }}
               className="mt-5 flex flex-wrap gap-x-4 gap-y-2"
               aria-label="Focus areas"
             >
@@ -80,9 +80,9 @@ export default function EditorialHero() {
             </motion.ul>
 
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.35 }}
+              transition={{ duration: reducedMotion ? 0 : 0.8, delay: 0.35 }}
               className="mt-7 flex flex-wrap items-center gap-3"
             >
               <Button
@@ -110,7 +110,7 @@ export default function EditorialHero() {
           </div>
 
           <motion.figure
-            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative order-2 mx-auto w-full max-w-[18rem] sm:max-w-[20rem] md:max-w-none"

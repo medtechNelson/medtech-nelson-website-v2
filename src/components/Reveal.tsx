@@ -14,7 +14,7 @@ export function Reveal({
   const reducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+      initial={false}
       animate={reducedMotion ? { opacity: 1, y: 0 } : {}}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-24px" }}
