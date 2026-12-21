@@ -17,28 +17,18 @@ export default function EditorialHero() {
           initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: reducedMotion ? 0 : 0.8 }}
-          className="mb-8 flex flex-col gap-2 border-b border-rule pb-4 sm:flex-row sm:items-center sm:justify-between md:mb-10"
+          className="mb-6 flex justify-end md:mb-8"
         >
-          <p className="kicker max-w-3xl text-foreground/70">{profile.role}</p>
           <p className="kicker shrink-0 text-foreground/70">{profile.location}</p>
         </motion.div>
 
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] md:gap-8 lg:gap-14">
           <div className="order-1">
-            <motion.p
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="kicker text-primary"
-            >
-              Product leadership, grounded in engineering
-            </motion.p>
-
             <motion.h1
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 max-w-3xl text-[1.9rem] leading-[1.12] sm:text-[2.5rem] md:text-[2.15rem] lg:text-[2.8rem] xl:text-[3.35rem]"
+              className="max-w-3xl text-[1.9rem] leading-[1.12] sm:text-[2.5rem] md:text-[2.15rem] lg:text-[2.8rem] xl:text-[3.35rem]"
             >
               <span className="block">I build healthcare products</span>
               <span className="block">
