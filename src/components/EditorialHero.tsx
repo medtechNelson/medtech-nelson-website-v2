@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import headshot from "@/assets/nelson-profile-portrait.jpg.asset.json";
-import { focusAreas, profile } from "@/content/profile";
+import { profile } from "@/content/profile";
 
 export default function EditorialHero() {
   const reducedMotion = useReducedMotion();
@@ -51,23 +51,6 @@ export default function EditorialHero() {
                 AI products, global health technology and state-recovery research.
               </p>
             </motion.div>
-
-            <motion.ul
-              initial={false}
-              animate={{ opacity: 1 }}
-              transition={{ duration: reducedMotion ? 0 : 0.8, delay: 0.25 }}
-              className="mt-5 flex flex-wrap gap-x-4 gap-y-2"
-              aria-label="Focus areas"
-            >
-              {focusAreas.map((area) => (
-                <li
-                  key={area}
-                  className="border-l-2 border-primary/30 pl-2.5 text-xs font-medium text-foreground/75"
-                >
-                  {area}
-                </li>
-              ))}
-            </motion.ul>
 
             <motion.div
               initial={false}

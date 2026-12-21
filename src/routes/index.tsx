@@ -2,16 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import EditorialHero from "@/components/EditorialHero";
 import ImpactFigures from "@/components/ImpactFigures";
 import FlagshipProducts from "@/components/FlagshipProducts";
-import ExploreGrid from "@/components/ExploreGrid";
-import PressLogos from "@/components/PressLogos";
 import ContactSection from "@/components/ContactSection";
-import {
-  ProductLeadership,
-  BiomedicalEngineering,
-  ResearchInnovation,
-  Experience,
-  Education,
-} from "@/components/PortfolioSections";
 
 const TITLE = "Nelson Igbiriki | Healthcare Technology & AI Product Leadership";
 const DESCRIPTION =
@@ -61,13 +52,6 @@ function Index() {
       <EditorialHero />
       <ImpactFigures />
       <FlagshipProducts />
-      <ProductLeadership />
-      <BiomedicalEngineering />
-      <ResearchInnovation />
-      <Experience />
-      <Education />
-      <PressLogos />
-      <ExploreGrid />
       <ContactSection />
     </>
   );

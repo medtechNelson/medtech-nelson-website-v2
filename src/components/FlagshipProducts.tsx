@@ -22,7 +22,7 @@ export default function FlagshipProducts() {
     <section
       id="case-studies"
       aria-labelledby="selected-products"
-      className="py-16 md:py-24 lg:py-28"
+      className="py-12 md:py-16"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-border pt-7 md:mb-14 md:pt-9">
@@ -87,10 +87,6 @@ export default function FlagshipProducts() {
                       </div>
                       <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
                         {product.summary}
-                      </p>
-                      <p className="mt-5 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
-                        <span className="font-medium text-foreground">Focus: </span>
-                        {product.focus}
                       </p>
                     </div>
                   </Link>

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Shorten the crowded homepage and verify desktop and mobile layouts.
+
 - [x] Restore preview startup and check the main portrait in the running page.
 - [x] Finish the requested white, navy/blue and subtle gold palette; check all nine pages on desktop, tablet and mobile.
 
