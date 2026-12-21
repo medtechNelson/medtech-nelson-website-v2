@@ -10,7 +10,7 @@ export default function EditorialHero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-background pb-14 pt-24 md:pb-16 md:pt-28 lg:pb-20"
+      className="relative overflow-hidden bg-primary-soft pb-14 pt-24 md:pb-16 md:pt-28 lg:pb-20"
     >
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <motion.div
