@@ -82,7 +82,7 @@ export type Product = {
 export const products: Product[] = [
   {
     name: "DCE Onboard",
-    url: "https://www.getonboard.africa/dce",
+    url: "https://getonboard.africa",
     years: "Jun 2025 – Jul 2026",
     tagline: "AI compliance for regulatory submissions · Infinity Health Africa",
     body: "Led a World Bank-funded AI compliance tool for pharmaceutical regulatory submissions to NAFDAC, the Nigerian medicines regulator.",
@@ -90,7 +90,7 @@ export const products: Product[] = [
   },
   {
     name: "Scrinar",
-    url: "https://scrinar.com/",
+    url: "https://scrinar.com",
     years: "2024 – present",
     tagline: "AI risk screening for non-communicable disease",
     body: "Risk of cardiovascular disease, diabetes, kidney disease, stroke and cancer, including a prostate cancer risk calculator. A manual risk assessment takes hours; Scrinar does it in under two minutes, offline, with language translation. A clinician reviews any at-risk result before advice reaches the person.",
@@ -113,7 +113,7 @@ export const products: Product[] = [
   },
   {
     name: "Forcardio",
-    url: "https://www.forcardio.app/",
+    url: "https://forcardio.app",
     years: "2021 – present",
     tagline: "Cardiovascular monitoring, mobile and web",
     body: "Apps for monitoring blood pressure, diabetes, sleep and post-surgery recovery.",

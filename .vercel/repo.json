@@ -1,0 +1,11 @@
+{
+  "remoteName": "origin",
+  "projects": [
+    {
+      "id": "prj_EWVhvJR9HEjQLvQRKcVcTc7iNaKz",
+      "name": "nelson-website-refresh",
+      "directory": ".",
+      "orgId": "team_NvTBUsU0sYcv1bDsRWpHno6q"
+    }
+  ]
+}
