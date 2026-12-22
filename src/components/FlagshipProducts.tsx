@@ -15,7 +15,12 @@ const images: Record<string, { src: string; position?: string }> = {
   "DCE Onboard": { src: dceImg },
 };
 
-const productId = (name: string) => name.toLowerCase().replaceAll(" ", "-");
+const productUrls: Record<string, string> = {
+  Scrinar: "https://scrinar.com",
+  Forcardio: "https://forcardio.app",
+  Play4Health: "https://unesco-chair.dsbg.unibas.ch/en/news/details/rollout-of-the-play4health-programme-in-nigeria-in-collaboration-with-the-unesco-chair-basel-gqeberha/",
+  "DCE Onboard": "https://getonboard.africa",
+};
 
 export default function FlagshipProducts() {
   return (
@@ -47,13 +52,15 @@ export default function FlagshipProducts() {
         <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
           {flagships.map((product, index) => {
             const image = images[product.name];
+            const externalUrl = productUrls[product.name] ?? "https://vercel.app";
             return (
               <Reveal key={product.name} delay={0.05 * index} className="h-full">
                 <article className="h-full">
-                  <Link
-                    to="/work"
-                    hash={productId(product.name)}
-                    aria-label={`Read about ${product.name} on the Work page`}
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${product.name} website`}
                     className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-primary/35 hover:shadow-paper"
                   >
                     <div className="relative aspect-[16/11] overflow-hidden bg-ink">
@@ -89,7 +96,7 @@ export default function FlagshipProducts() {
                         {product.summary}
                       </p>
                     </div>
-                  </Link>
+                  </a>
                 </article>
               </Reveal>
             );
