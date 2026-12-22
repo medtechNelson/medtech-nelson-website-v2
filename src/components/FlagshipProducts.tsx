@@ -6,12 +6,12 @@ import { Reveal } from "./Reveal";
 import scrinarImg from "@/assets/japan-ai-validation-talk.jpg";
 import dceImg from "@/assets/product-team-review.jpg";
 import forcardioImg from "@/assets/forcardio-booth.jpg";
-import play4healthImg from "@/assets/medtech-expo.jpg";
+import play4healthImg from "@/assets/play4health-screening.jpg";
 
 const images: Record<string, { src: string; position?: string }> = {
   Scrinar: { src: scrinarImg },
   Forcardio: { src: forcardioImg },
-  Play4Health: { src: play4healthImg, position: "object-[50%_30%]" },
+  Play4Health: { src: play4healthImg },
   "DCE Onboard": { src: dceImg },
 };
 
