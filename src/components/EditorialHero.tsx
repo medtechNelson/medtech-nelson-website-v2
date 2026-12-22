@@ -17,8 +17,9 @@ export default function EditorialHero() {
           initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: reducedMotion ? 0 : 0.8 }}
-          className="mb-6 flex justify-end md:mb-8"
+          className="mb-6 flex flex-wrap items-center justify-between gap-3 md:mb-8"
         >
+          <p className="kicker text-foreground/70">{profile.role}</p>
           <p className="kicker shrink-0 text-foreground/70">{profile.location}</p>
         </motion.div>
 
