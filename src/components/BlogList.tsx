@@ -1,21 +1,33 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, PenLine } from "lucide-react";
+import { ArrowRight, Github, PenLine } from "lucide-react";
 import { posts } from "@/content/posts";
+import { profile } from "@/content/profile";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export default function BlogList() {
   return (
     <section id="blog" className="py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading
-          number="06"
-          kicker="Blog"
-          title={
-            <>
-              Notes on digital health, <em>in my own words.</em>
-            </>
-          }
-        />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading
+            number="06"
+            kicker="Blog"
+            title={
+              <>
+                Notes on digital health, <em>in my own words.</em>
+              </>
+            }
+          />
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary md:mb-12"
+          >
+            <Github size={16} />
+            GitHub
+          </a>
+        </div>
 
         {posts.length === 0 ? (
           <Reveal>
