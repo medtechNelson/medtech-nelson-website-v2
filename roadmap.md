@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Simplify the professional label and replace the homepage's children-screened figure with four products.
+- [x] Verify the portrait fix for the external production host and check desktop, tablet and mobile.
+- [ ] Deploy the updated code to the user's Vercel website; requires their external deployment.
+
 - [x] Shorten the crowded homepage and verify desktop and mobile layouts.
 
 - [x] Restore preview startup and check the main portrait in the running page.

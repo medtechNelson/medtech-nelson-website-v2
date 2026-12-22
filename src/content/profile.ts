@@ -3,7 +3,7 @@
 
 export const profile = {
   name: "Nelson Igbiriki",
-  role: "Healthcare Technology · AI Product Leadership · Biomedical Engineering",
+  role: "AI/ML Product",
   org: "MedTech Africa",
   location: "London",
   email: "nelsonigbiriki@gmail.com",

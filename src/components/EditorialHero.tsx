@@ -92,7 +92,7 @@ export default function EditorialHero() {
               <div aria-hidden="true" className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl bg-primary/20 sm:translate-x-4 sm:translate-y-4" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-deep shadow-lift">
               <img
-                src={headshot.url}
+                src={`https://nelson-fieldroom-stories.lovable.app${headshot.url}`}
                 alt="Portrait of Nelson Igbiriki"
                 width={1920}
                 height={1072}
@@ -115,7 +115,7 @@ export default function EditorialHero() {
             </div>
             <figcaption className="relative mt-7 flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted-foreground">
               <span className="font-display text-lg italic text-foreground">{profile.name}</span>
-              <span>Biomedical Engineer</span>
+              <span>{profile.role}</span>
             </figcaption>
           </motion.figure>
         </div>

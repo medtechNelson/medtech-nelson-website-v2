@@ -1,6 +1,8 @@
 import { impact } from "@/content/profile";
 import { Reveal } from "./Reveal";
 
+const keyFigures = [...impact.slice(0, 2), { value: "4", label: "Healthcare products built" }];
+
 export default function ImpactFigures() {
   return (
     <section
@@ -17,7 +19,7 @@ export default function ImpactFigures() {
           </div>
         </Reveal>
         <dl className="grid gap-6 sm:grid-cols-3 md:gap-8">
-          {impact.slice(0, 3).map((item, index) => (
+          {keyFigures.map((item, index) => (
             <Reveal
               key={item.label}
               delay={index * 0.045}
