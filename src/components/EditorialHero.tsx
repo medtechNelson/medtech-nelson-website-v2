@@ -113,9 +113,8 @@ export default function EditorialHero() {
                 </span>
               </span>
             </div>
-            <figcaption className="relative mt-7 flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted-foreground">
+            <figcaption className="relative mt-7 flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
               <span className="font-display text-lg italic text-foreground">{profile.name}</span>
-              <span>{profile.role}</span>
             </figcaption>
           </motion.figure>
         </div>
