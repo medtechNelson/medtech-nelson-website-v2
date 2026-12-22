@@ -1,7 +1,7 @@
 import { impact } from "@/content/profile";
 import { Reveal } from "./Reveal";
 
-const keyFigures = [...impact.slice(0, 2), { value: "4", label: "Healthcare products built" }];
+const keyFigures = [...impact.slice(0, 2), { value: "500k", label: "Users" }];
 
 export default function ImpactFigures() {
   return (
