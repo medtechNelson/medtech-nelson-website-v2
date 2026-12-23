@@ -1,22 +1,22 @@
-type LovableErrorOptions = {
+type ProjectConfigErrorOptions = {
   mechanism?: "manual" | "onerror" | "unhandledrejection" | "react_error_boundary";
   handled?: boolean;
   severity?: "error" | "warning" | "info";
 };
 
-type LovableEvents = {
+type ProjectConfigEvents = {
   track?: (event: string, properties?: Record<string, unknown>) => string | null;
   captureException?: (
     error: unknown,
     context?: Record<string, unknown>,
-    options?: LovableErrorOptions,
+    options?: ProjectConfigErrorOptions,
   ) => void;
 };
 
 declare global {
   interface Window {
-    __lovablecontinueEvents?: LovableEvents;
-    __lovablecontinueReportRuntimeError?: (payload: {
+    __project-configcontinueEvents?: ProjectConfigEvents;
+    __project-configcontinueReportRuntimeError?: (payload: {
       message: string;
       stack?: string;
       filename?: string;
@@ -24,9 +24,9 @@ declare global {
   }
 }
 
-export function reportLovableError(error: unknown, context: Record<string, unknown> = {}) {
+export function reportProjectConfigError(error: unknown, context: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
-  window.__lovablecontinueEvents?.captureException?.(
+  window.__project-configcontinueEvents?.captureException?.(
     error,
     {
       source: "react_error_boundary",
@@ -40,10 +40,10 @@ export function reportLovableError(error: unknown, context: Record<string, unkno
     },
   );
   // Prod React does not rethrow boundary-caught errors to window.onerror, so the
-  // editor's telemetry never sees them. Forward to lovablecontinue.js's reporting hook,
+  // editor's telemetry never sees them. Forward to project-configcontinue.js's reporting hook,
   // which is present only inside the editor preview.
   const stack = error instanceof Error ? error.stack : undefined;
-  window.__lovablecontinueReportRuntimeError?.({
+  window.__project-configcontinueReportRuntimeError?.({
     message: describeThrown(error),
     ...(stack !== undefined && { stack }),
     filename: window.location.pathname,

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import headshot from "@/assets/nelson-profile-portrait.jpg.asset.json";
+import portraitImg from "@/assets/nelson-profile-portrait.jpg";
 import { profile } from "@/content/profile";
 
 export default function EditorialHero() {
@@ -93,7 +93,7 @@ export default function EditorialHero() {
               <div aria-hidden="true" className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl bg-primary/20 sm:translate-x-4 sm:translate-y-4" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-deep shadow-lift">
               <img
-                src={`https://nelson-fieldroom-stories.lovable.app${headshot.url}`}
+                src={portraitImg}
                 alt="Portrait of Nelson Igbiriki"
                 width={1920}
                 height={1072}
