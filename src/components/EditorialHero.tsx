@@ -80,6 +80,20 @@ export default function EditorialHero() {
               >
                 <Link to="/contact">Get in touch</Link>
               </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-11 px-5 hover:bg-secondary hover:text-primary"
+              >
+                <a
+                  href="https://github.com/medtechNelson"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </Button>
             </motion.div>
           </div>
 
