@@ -15,8 +15,8 @@ type ProjectConfigEvents = {
 
 declare global {
   interface Window {
-    __project-configcontinueEvents?: ProjectConfigEvents;
-    __project-configcontinueReportRuntimeError?: (payload: {
+    "__project-configcontinueEvents"?: ProjectConfigEvents;
+    "__project-configcontinueReportRuntimeError"?: (payload: {
       message: string;
       stack?: string;
       filename?: string;
@@ -26,7 +26,7 @@ declare global {
 
 export function reportProjectConfigError(error: unknown, context: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
-  window.__project-configcontinueEvents?.captureException?.(
+  window."__project-configcontinueEvents"?.captureException?.(
     error,
     {
       source: "react_error_boundary",
@@ -43,7 +43,7 @@ export function reportProjectConfigError(error: unknown, context: Record<string,
   // editor's telemetry never sees them. Forward to project-configcontinue.js's reporting hook,
   // which is present only inside the editor preview.
   const stack = error instanceof Error ? error.stack : undefined;
-  window.__project-configcontinueReportRuntimeError?.({
+  window."__project-configcontinueReportRuntimeError"?.({
     message: describeThrown(error),
     ...(stack !== undefined && { stack }),
     filename: window.location.pathname,
